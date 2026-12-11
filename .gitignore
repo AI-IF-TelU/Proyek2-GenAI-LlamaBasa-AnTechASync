@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# === Proyek Llama Basa ===
+# Data mentah diunduh ulang oleh scripts/01_siapkan_dataset.py (revisi dikunci)
+data/raw/
+# Model, adapter, dan checkpoint terlalu besar untuk Git
+outputs/
+checkpoints/
+models/*.gguf
+*.safetensors
+*.bin
+*.pt

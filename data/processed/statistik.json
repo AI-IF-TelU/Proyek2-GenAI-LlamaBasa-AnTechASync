@@ -1,0 +1,51 @@
+{
+  "dataset": "rmdhirr/alpaca-sundanese-7k-cleaned",
+  "revisi": "f859a15930c2f3521e2c785e8555108d91e7ef1d",
+  "seed": 42,
+  "baris_mentah": 7879,
+  "dibuang": {
+    "output_sama_dengan_input": 72,
+    "campur_bahasa_indonesia": 22,
+    "kosong": 1
+  },
+  "duplikat_persis_dibuang": 713,
+  "dibuang_lebih_dari_3_jawaban": 5,
+  "data_asli_bersih": 7066,
+  "data_balikan_lemes_ke_loma": 431,
+  "validasi_penutur": {},
+  "data_tambahan_penutur": 0,
+  "split": {
+    "train": 5982,
+    "val": 760,
+    "test": 755
+  },
+  "kategori_per_split": {
+    "train": {
+      "loma -> lemes": 1955,
+      "umum": 3291,
+      "harti / babasan": 263,
+      "tarjamahan": 125,
+      "lemes -> loma": 348
+    },
+    "val": {
+      "umum": 449,
+      "lemes -> loma": 42,
+      "harti / babasan": 45,
+      "loma -> lemes": 214,
+      "tarjamahan": 10
+    },
+    "test": {
+      "umum": 416,
+      "lemes -> loma": 41,
+      "loma -> lemes": 228,
+      "harti / babasan": 54,
+      "tarjamahan": 16
+    }
+  },
+  "panjang_kata": {
+    "user_median": 10,
+    "user_maks": 30,
+    "output_median": 15,
+    "output_maks": 132
+  }
+}

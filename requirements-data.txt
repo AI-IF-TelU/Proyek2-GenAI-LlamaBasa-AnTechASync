@@ -1,0 +1,2 @@
+# Langkah 1 (persiapan dataset) hanya butuh Python standar + matplotlib untuk grafik
+matplotlib>=3.8
