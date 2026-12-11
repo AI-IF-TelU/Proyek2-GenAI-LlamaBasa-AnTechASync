@@ -1,0 +1,50 @@
+{"id": "A01", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Robah kalimah ieu jadi basa lemes, sabab rék ditepikeun ka dosen: \"Kuring can réngsé nyieun laporan.\"", "referensi": "Hapunten, Pa, abdi teu acan réngsé ngadamel laporan."}
+{"id": "A02", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Lemeskeun: \"Manéh rék indit ka mana isukan?\" (ka guru)", "referensi": "Énjing Ibu badé angkat ka mana?"}
+{"id": "A03", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Kumaha basa lemesna kalimah \"Kuring hayang dahar heula\"?", "referensi": "Abdi hoyong neda heula."}
+{"id": "A04", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Gentos kana basa lemes: \"Imah kuring deukeut ka pasar.\"", "referensi": "Rorompok abdi caket ka pasar."}
+{"id": "A05", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Tolong lemeskeun kalimah ieu keur ka kolot: \"Kuring poho mawa konci.\"", "referensi": "Abdi hilap nyandak konci."}
+{"id": "A06", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Lemeskeun kalimah pananya ieu keur ka atasan: \"Manéh geus maca laporan kuring?\"", "referensi": "Bapa parantos maos laporan abdi?"}
+{"id": "A07", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Robah jadi lemes: \"Kuring teu bisa datang ka rapat poé ieu.\"", "referensi": "Hapunten, abdi teu tiasa dongkap ka rapat dinten ieu."}
+{"id": "A08", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Naon basa lemesna \"Kuring hayang nanya hiji hal\" lamun ka dosen?", "referensi": "Punten, Pa, abdi hoyong naros hiji perkawis."}
+{"id": "A09", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Lemeskeun: \"Bapa kuring keur gering.\"", "referensi": "Pun bapa nuju teu damang."}
+{"id": "A10", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Lemeskeun kalimah ieu keur ka nini: \"Manéh geus mandi can?\"", "referensi": "Nini parantos siram teu acan?"}
+{"id": "A11", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Gentos ku basa lemes: \"Kuring kakara nepi di imah.\"", "referensi": "Abdi nembé dugi di rorompok."}
+{"id": "A12", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Kumaha nyebutkeun \"Hampura, kuring kasiangan\" sacara lemes ka dosen?", "referensi": "Hapunten, Pa, abdi kasiangan."}
+{"id": "A13", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Lemeskeun: \"Asal manéh ti mana?\" (ka tamu anu leuwih kolot)", "referensi": "Punten, Bapa asalna ti mana?"}
+{"id": "A14", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Robah kana basa lemes: \"Kuring rék meuli buku di toko.\"", "referensi": "Abdi badé mésér buku di toko."}
+{"id": "A15", "kategori": "loma -> lemes", "register": "lemes", "prompt": "Lemeskeun kalimah ieu: \"Ulah lila teuing, kuring nungguan di luar.\"", "referensi": "Ulah lami teuing, abdi ngantosan di luar."}
+{"id": "B01", "kategori": "lemes -> loma", "register": "loma", "prompt": "Robah kalimah lemes ieu jadi basa loma keur ka babaturan: \"Abdi badé mulih heula.\"", "referensi": "Kuring rék balik heula."}
+{"id": "B02", "kategori": "lemes -> loma", "register": "loma", "prompt": "Lomakeun: \"Anjeun parantos mandi?\"", "referensi": "Manéh geus mandi?"}
+{"id": "B03", "kategori": "lemes -> loma", "register": "loma", "prompt": "Kumaha basa lomana \"Abdi teu acan terang\"?", "referensi": "Kuring can nyaho."}
+{"id": "B04", "kategori": "lemes -> loma", "register": "loma", "prompt": "Robah jadi loma: \"Rorompok abdi tebih ti kampus.\"", "referensi": "Imah kuring jauh ti kampus."}
+{"id": "B05", "kategori": "lemes -> loma", "register": "loma", "prompt": "Jieun versi loma tina kalimah \"Abdi hoyong ngaleueut kopi.\"", "referensi": "Kuring hayang nginum kopi."}
+{"id": "B06", "kategori": "lemes -> loma", "register": "loma", "prompt": "Lomakeun kalimah ieu keur ngobrol jeung réréncangan: \"Énjing urang badé angkat ka Lembang?\"", "referensi": "Isukan urang rék indit ka Lembang?"}
+{"id": "B07", "kategori": "lemes -> loma", "register": "loma", "prompt": "Robah ka basa loma: \"Abdi hilap nyandak artos.\"", "referensi": "Kuring poho mawa duit."}
+{"id": "B08", "kategori": "lemes -> loma", "register": "loma", "prompt": "Basa lomana naon tina \"Abdi nuju ngantosan anjeun\"?", "referensi": "Kuring keur nungguan manéh."}
+{"id": "B09", "kategori": "lemes -> loma", "register": "loma", "prompt": "Lomakeun: \"Abdi lungsé pisan dinten ieu.\"", "referensi": "Kuring capé pisan poé ieu."}
+{"id": "B10", "kategori": "lemes -> loma", "register": "loma", "prompt": "Robah jadi basa loma: \"Punten, tiasa ngabantos abdi sakedap?\"", "referensi": "Bisa ngabantuan kuring sakeudeung?"}
+{"id": "C01", "kategori": "situasi", "register": "lemes", "prompt": "Tuliskeun talatah WhatsApp pondok ka dosen pikeun ménta idin teu asup kuliah sabab gering.", "referensi": ""}
+{"id": "C02", "kategori": "situasi", "register": "loma", "prompt": "Tuliskeun talatah pondok ka babaturan sakelas pikeun ngajak ulin ka Lembang poé Minggu.", "referensi": ""}
+{"id": "C03", "kategori": "situasi", "register": "lemes", "prompt": "Kumaha cara naros ka dosen pembimbing iraha anjeunna kagungan waktos kanggo bimbingan skripsi?", "referensi": ""}
+{"id": "C04", "kategori": "situasi", "register": "loma", "prompt": "Babaturan kuring nanya \"rék dahar di mana engké?\". Jawab ku basa loma, ngajak dahar baso.", "referensi": ""}
+{"id": "C05", "kategori": "situasi", "register": "lemes", "prompt": "Kuring rék pamitan ka indung bapa babaturan sanggeus ulin di imahna. Naon anu kudu diucapkeun sacara sopan?", "referensi": ""}
+{"id": "C06", "kategori": "situasi", "register": "lemes", "prompt": "Tuliskeun kalimah pikeun nampik ajakan atasan sacara sopan sabab aya acara kulawarga.", "referensi": ""}
+{"id": "C07", "kategori": "situasi", "register": "loma", "prompt": "Tuliskeun talatah ka babaturan pikeun nginjeum catetan kuliah kamari. Make basa loma.", "referensi": ""}
+{"id": "C08", "kategori": "situasi", "register": "lemes", "prompt": "Kumaha nanyakeun jalan ka masjid ka saurang aki-aki di sisi jalan?", "referensi": ""}
+{"id": "C09", "kategori": "situasi", "register": "lemes", "prompt": "Kuring rék ngahaturkeun nuhun ka guru sanggeus lulus. Tuliskeun dua kalimah anu sopan.", "referensi": ""}
+{"id": "C10", "kategori": "situasi", "register": "loma", "prompt": "Babaturan kuring kakara meunang juara lomba. Tuliskeun ucapan wilujeng ku basa loma anu akrab.", "referensi": ""}
+{"id": "C11", "kategori": "situasi", "register": "lemes", "prompt": "Kumaha cara nawarkeun tuangeun ka tamu anu sumping ka bumi?", "referensi": ""}
+{"id": "C12", "kategori": "situasi", "register": "lemes", "prompt": "Tuliskeun talatah ka dosen yén tugas parantos dikintunkeun ngaliwatan email.", "referensi": ""}
+{"id": "C13", "kategori": "situasi", "register": "loma", "prompt": "Kumaha ngabéjaan babaturan yén kuring rék telat datang ka kampus? Make basa loma.", "referensi": ""}
+{"id": "C14", "kategori": "situasi", "register": "lemes", "prompt": "Kuring nabrak teu ngahaja ka hiji ibu-ibu di pasar. Naon anu kudu diucapkeun?", "referensi": ""}
+{"id": "C15", "kategori": "situasi", "register": "loma", "prompt": "Ajak adi kuring diajar bareng peuting ieu. Tuliskeun ku basa loma.", "referensi": ""}
+{"id": "D01", "kategori": "umum", "register": "bebas", "prompt": "Jelaskeun sacara singget naon ari fotosintésis.", "referensi": ""}
+{"id": "D02", "kategori": "umum", "register": "bebas", "prompt": "Sebutkeun tilu kadaharan has Sunda jeung jelaskeun saeutik.", "referensi": ""}
+{"id": "D03", "kategori": "umum", "register": "bebas", "prompt": "Naon bédana basa loma jeung basa lemes dina basa Sunda?", "referensi": ""}
+{"id": "D04", "kategori": "umum", "register": "bebas", "prompt": "Pék jelaskeun naha urang kudu ngurangan runtah plastik.", "referensi": ""}
+{"id": "D05", "kategori": "umum", "register": "bebas", "prompt": "Naon hartina paribasa \"cikaracak ninggang batu, laun-laun jadi legok\"?", "referensi": ""}
+{"id": "D06", "kategori": "umum", "register": "bebas", "prompt": "Béré tilu tips diajar anu éféktif keur mahasiswa.", "referensi": ""}
+{"id": "D07", "kategori": "umum", "register": "bebas", "prompt": "Jelaskeun naon ari kecerdasan jieunan (AI) dina dua kalimah.", "referensi": ""}
+{"id": "D08", "kategori": "umum", "register": "bebas", "prompt": "Sebutkeun dua usum anu aya di Indonésia jeung jelaskeun bédana.", "referensi": ""}
+{"id": "D09", "kategori": "umum", "register": "bebas", "prompt": "Tarjamahkeun ka basa Sunda: \"Saya sedang belajar di perpustakaan bersama teman.\"", "referensi": "Kuring keur diajar di perpustakaan jeung babaturan."}
+{"id": "D10", "kategori": "umum", "register": "bebas", "prompt": "Jieun hiji pantun Sunda pondok ngeunaan sakola.", "referensi": ""}

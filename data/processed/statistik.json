@@ -11,40 +11,44 @@
   "duplikat_persis_dibuang": 713,
   "dibuang_lebih_dari_3_jawaban": 5,
   "data_asli_bersih": 7066,
-  "data_balikan_lemes_ke_loma": 431,
-  "validasi_penutur": {},
-  "data_tambahan_penutur": 0,
+  "data_balikan_lemes_ke_loma": 265,
+  "validasi_penutur": {
+    "OK": 65,
+    "REVISI": 7,
+    "BUANG": 2
+  },
+  "data_tambahan_penutur": 276,
   "split": {
-    "train": 5982,
-    "val": 760,
-    "test": 755
+    "train": 6065,
+    "val": 773,
+    "test": 767
   },
   "kategori_per_split": {
     "train": {
-      "loma -> lemes": 1955,
-      "umum": 3291,
-      "harti / babasan": 263,
       "tarjamahan": 125,
-      "lemes -> loma": 348
+      "umum": 3291,
+      "loma -> lemes": 2066,
+      "lemes -> loma": 320,
+      "harti / babasan": 263
     },
     "val": {
       "umum": 449,
-      "lemes -> loma": 42,
+      "loma -> lemes": 228,
       "harti / babasan": 45,
-      "loma -> lemes": 214,
+      "lemes -> loma": 41,
       "tarjamahan": 10
     },
     "test": {
+      "loma -> lemes": 239,
       "umum": 416,
-      "lemes -> loma": 41,
-      "loma -> lemes": 228,
-      "harti / babasan": 54,
-      "tarjamahan": 16
+      "lemes -> loma": 42,
+      "tarjamahan": 16,
+      "harti / babasan": 54
     }
   },
   "panjang_kata": {
     "user_median": 10,
-    "user_maks": 30,
+    "user_maks": 25,
     "output_median": 15,
     "output_maks": 132
   }

@@ -142,7 +142,24 @@ def bisa_dibalik(r):
         return False
     if len(r["output"]) > 160:
         return False
+    # Dari validasi sampel: pola kesalahan terbanyak adalah
+    # (a) "loma" yang ternyata ringkasan (jauh lebih pendek dari kalimat lemesnya)
+    #     r["input"] = sisi loma, r["output"] = sisi lemes
+    if len(r["output"].split()) >= 4 and len(r["input"].split()) < 0.6 * len(r["output"].split()):
+        return False
+    # (b) "loma" yang masih memuat kata lemes
+    if KATA_LEMES.search(r["input"]):
+        return False
     return normal(r["input"]) != normal(r["output"])
+
+
+# Kata lemes yang tidak boleh muncul di sisi loma (dipakai untuk menyaring data balikan)
+KATA_LEMES = re.compile(
+    r"\b(abdi|kedah|linggih|hanaang|badé|parantos|teu acan|nuju|sareng|kanggo|tiasa|hoyong|"
+    r"anjeun|sim kuring|punten|hapunten|mangga|ngadangu\w*|nyandak|neda|tuang|kulem|saé|"
+    r"rorompok|bumi|artos|seueur|sakedik|lami|énggal|uang)\b",
+    re.IGNORECASE,
+)
 
 
 def buat_balikan(r, rng):
