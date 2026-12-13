@@ -39,15 +39,17 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
 
 # Salinan resmi Unsloth dari Llama 3.2 Instruct (tidak perlu token/izin Meta).
-# Jika folder models/base-<ukuran> ada (diunduh manual dengan curl, lihat README),
-# folder lokal itu yang dipakai.
+# Jika folder <LLAMA_BASA_MODELS>/base-<ukuran> ada (diunduh manual dengan curl, lihat README),
+# folder lokal itu yang dipakai. Default di luar folder proyek agar file besar
+# tidak ikut tersinkron (OneDrive) atau ter-commit.
 MODEL = {
     "3b": "unsloth/Llama-3.2-3B-Instruct",
     "1b": "unsloth/Llama-3.2-1B-Instruct",
 }
+FOLDER_MODEL = Path(os.environ.get("LLAMA_BASA_MODELS", Path.home() / "llama-basa-models"))
 for _k in MODEL:
-    if (ROOT / "models" / f"base-{_k}" / "config.json").exists():
-        MODEL[_k] = str(ROOT / "models" / f"base-{_k}")
+    if (FOLDER_MODEL / f"base-{_k}" / "config.json").exists():
+        MODEL[_k] = str(FOLDER_MODEL / f"base-{_k}")
 
 
 def args_parser():
@@ -125,7 +127,7 @@ def main():
     a = args_parser()
     random.seed(a.seed)
     torch.manual_seed(a.seed)
-    keluar = ROOT / "outputs" / a.nama
+    keluar = FOLDER_MODEL / "outputs" / a.nama  # checkpoint + adapter (besar, di luar repo)
     hasil = ROOT / "results" / a.nama
     keluar.mkdir(parents=True, exist_ok=True)
     hasil.mkdir(parents=True, exist_ok=True)

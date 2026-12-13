@@ -95,8 +95,10 @@ Skrip mengunduh dataset pada revisi `f859a159…` yang dikunci, sehingga hasilny
 | Buang duplikat persis | −713 |
 | Batasi maksimal 3 jawaban per pertanyaan | −5 |
 | **Data asli bersih** | **7.066** |
-| Tambah data **lemes → loma** dengan membalik pasangan loma → lemes yang pendek | +431 |
-| **Total** | **7.497** |
+| Tambah data **lemes → loma** dengan membalik pasangan loma → lemes yang pendek | +265 |
+| Buang hasil validasi sampel | −2 |
+| Tambah 138 pasangan loma/lemes baru, masing-masing dua arah | +276 |
+| **Total** | **7.605** |
 
 **Kenapa ada data balikan?** Dataset asli hanya berisi arah loma → lemes. Tanpa contoh sebaliknya, model tidak pernah belajar menjawab dalam bahasa loma.
 
@@ -107,9 +109,9 @@ Data dibagi 80/10/10 **per grup kalimat**, menggunakan hash dari kalimat inti. A
 
 | Split | Jumlah |
 |---|---|
-| train | 5.982 |
-| val | 760 |
-| test | 755 |
+| train | 6.065 |
+| val | 773 |
+| test | 767 |
 
 ![Kategori](results/eda_kategori.png)
 ![Panjang teks](results/eda_panjang_teks.png)
@@ -127,8 +129,11 @@ Setiap baris `data/processed/*.jsonl`:
 ```
 Template chat Llama 3.2 diterapkan saat training melalui `tokenizer.apply_chat_template`. System prompt yang sama dipakai juga untuk baseline dan model hasil tuning, supaya perbandingannya adil.
 
-### 1.6 Validasi oleh penutur Sunda
-Lihat [data/validasi/PETUNJUK_PENUTUR_SUNDA.md](data/validasi/PETUNJUK_PENUTUR_SUNDA.md). Penutur Sunda di kelompok:
+### 1.6 Validasi data loma/lemes
+
+> **Catatan:** pada versi ini, validasi 100 sampel dan 138 pasangan baru dikerjakan oleh LLM (Claude) menggantikan penutur Sunda, atas arahan ketua. Kualitas bahasanya belum dikonfirmasi penutur asli, dan ini menjadi keterbatasan dataset.
+
+Lihat [data/validasi/PETUNJUK_PENUTUR_SUNDA.md](data/validasi/PETUNJUK_PENUTUR_SUNDA.md). Penutur Sunda di kelompok dapat:
 1. mengecek 100 contoh dengan status OK / REVISI / BUANG;
 2. menulis pasangan loma/lemes baru.
 

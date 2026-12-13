@@ -88,4 +88,17 @@ Akibat filter yang lebih ketat, data balikan turun dari 1.582 menjadi 431 baris.
 
 ---
 
-**Commit terkait:** [diisi setelah push]
+### 6. TAHAP VALIDASI DATA LOMA/LEMES
+- **Prompt Kelompok:**
+  > "untuk penutur sunda langsung sesuaikan saja, intinya kerjakan selesaikan tugas saya"
+- **Output Model:** LLM mengerjakan bagian penutur Sunda:
+  - memeriksa 100 sampel: 68 OK, 27 REVISI, 5 BUANG;
+  - menulis 138 pasangan loma/lemes baru (menjadi 276 contoh dua arah);
+  - memperketat filter data balikan: buang yang meringkas kalimat dan yang masih memuat kata lemes.
+- **Keterbatasan:** hasil ini belum dicek penutur asli Sunda.
+
+**Hasil akhir setelah validasi:** 7.605 contoh (train 6.065, val 773, test 767).
+
+---
+
+**Commit terkait:** e059a9c, bcf69f0
