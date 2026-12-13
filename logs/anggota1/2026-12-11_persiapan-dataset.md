@@ -1,8 +1,9 @@
 # LOG INTERAKSI LLM - KELOMPOK An Tech A Sync
 
-- **Tanggal Sesi:** 11/12/2026 - 13/12/2026
+- **Tanggal Sesi:** 11/12/2026 - 14/12/2026
 - **Anggota:** Mazmur Bryan - Anggota 1 (Ketua, Data Engineer & Prep Specialist)
-- **Target Modul:** Perencanaan Proyek 2, audit dataset, persiapan dan validasi data
+- **Target Modul:** Perencanaan Proyek 2, persiapan dan validasi data, fine-tuning QLoRA, deployment Ollama
+- **Cakupan:** seluruh pekerjaan yang dilakukan pada sesi ketua, termasuk bagian training dan deployment
 - **LLM yang dipakai:** Claude (Claude Code)
 - **Tautan Sesi Chat:** [lampirkan ekspor transkrip sesi Claude Code]
 - **Konteks untuk LLM:** dokumen `Panduan Proyek 2 - Local LLM.docx` dan `Llama_Basa_Concept_and_Execution_Plan.pdf`
@@ -89,8 +90,65 @@ Jalur validasi juga ditambahkan: `validasi_loma_lemes.csv` (100 sampel) dan `tam
   - memisahkan 50 soal uji dan memastikan tidak muncul di data latih.
 - **Keterbatasan:** validasi dan pasangan baru ini belum dicek oleh penutur asli Sunda.
 
-**Hasil akhir:** 7.605 contoh (train 6.065, val 773, test 767).
+**Hasil akhir tahap ini:** 7.605 contoh. Angka ini berubah setelah perbaikan pada tahap 7.
 
 ---
 
-**Commit terkait:** e059a9c, bcf69f0
+### 7. Memperbaiki Baris Dataset yang Rusak
+- **Prompt:**
+  > "Lanjutkan penyelesaian tugas."
+- **Temuan:** sebagian baris kolomnya tergeser (instruksi berisi nomor urut, input dan jawaban menempel).
+- **Perbaikan:** parser perbaikan di `01_siapkan_dataset.py`; 528 baris berhasil diperbaiki. Template chat juga diganti dengan template tanpa baris tanggal.
+- **Hasil:** 7.596 contoh (train 6.081, val 764, test 751).
+
+### 8. Smoke Test dan Fine-Tuning
+- **Prompt:**
+  > "Lanjutkan training sampai selesai, lalu analisis dan perbaiki hasilnya sebelum masuk ke tahap deployment."
+- **Smoke test:** model 3B muat (VRAM 4,61 GB), val loss turun 3,73 → 2,85 dalam 20 langkah. Dipakai 3B.
+- **Training:** QLoRA 4-bit, rank 16, alpha 32, 1 epoch, 841 langkah, data loma diulang 3 kali.
+- **Hasil:** val loss 3,64 → 1,28; perplexity 38,0 → 3,6; VRAM puncak 4,93 GB; sekitar 5,5 jam.
+- **Analisis:** perubahan loma/lemes pada kalimat pendek membaik; kalimat situasi bebas dan pengetahuan umum masih sering keliru. Training tambahan tidak dilakukan.
+- **Pengaturan laptop:** dengan persetujuan ketua, mode daya diubah ke High performance selama training, lalu dikembalikan.
+
+**Error saat training:**
+
+| Pesan / gejala | Solusi |
+|---|---|
+| Kode keluar `0xc0000374` | pyarrow, pandas, scipy dipasang di `.venv` |
+| Instalasi Unsloth macet | diganti transformers + peft + bitsandbytes |
+| `triton` tidak ditemukan | `use_kernels=False` |
+| `os error 1455` | bobot model dipecah menjadi file kecil |
+| `WinError 1450` | pemindaian modul `lomo_optim` dimatikan |
+| CUDA out of memory | training dilanjutkan otomatis dari checkpoint |
+| Training sangat lambat | laptop didinginkan dan mode daya diubah |
+
+### 9. Deployment ke Ollama
+- **Prompt:**
+  > "Lanjutkan sampai model berhasil berjalan."
+- **Masalah:** Ollama 0.40.21 menolak `--quantize q4_K_M`, tidak memiliki runtime MLX untuk impor safetensors, dan tidak lagi mendukung adapter LoRA.
+- **Keputusan ketua:** menyetujui unduhan Ollama 0.12.11 portable (1,93 GB) dari rilis resmi. Sha256 cocok.
+- **Masalah lanjutan:** server berhenti karena `fatal error: out of memory` saat konversi. OneDrive memakai sekitar 10,8 GB memori virtual.
+- **Solusi:** tensor diproses satu per satu (`GOMAXPROCS=1`) dan OneDrive ditutup sementara.
+- **Hasil:** model `llama-basa` dan `llama-basa-dasar` (Q4_K_M) berhasil dibuat. Uji dua pertanyaan:
+  - "Maneh geus dahar?" → "Anjeun parantos neda?"
+  - "Abdi badé mulih heula." → "Kuring rék balik heula."
+
+### 10. Laptop Mati Saat Evaluasi
+- **Kejadian:** laptop mati mendadak dua kali ketika 50 soal uji dijalankan dengan GPU. Windows mencatat mati tidak wajar tanpa layar biru. Penyebab belum dipastikan (diduga panas atau daya).
+- **Prompt:**
+  > "Jangan lanjutkan dahulu."
+- **Tindakan:** semua proses model dihentikan. Evaluasi belum dijalankan.
+
+### 11. Serah Terima
+- **Prompt:**
+  > "Push hasil yang sudah ada ke GitHub agar dilanjutkan anggota lain, dan rapikan log."
+- **Hasil:** kode, adapter, notebook, README, dan `TUGAS_LANJUTAN.md` di-push.
+
+---
+
+## BELUM SELESAI
+Uji demo `app.py`, evaluasi 50 soal dan penilaian buta, slide PPTX, serta log anggota lain.
+
+---
+
+**Commit terkait:** a6de92c, 23ca450, 00d8597, 70bc79c, cb5d87e, 0bdc661
