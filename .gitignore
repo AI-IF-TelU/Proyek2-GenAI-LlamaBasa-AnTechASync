@@ -22,3 +22,6 @@ models/
 *.safetensors
 *.bin
 *.pt
+
+# Adapter hasil training (97 MB, masih di bawah batas GitHub) sengaja ikut di repo
+!adapter/adapter_model.safetensors

@@ -11,12 +11,13 @@ Output per model: results/eval/jawaban_<nama>.jsonl
   berisi jawaban, jumlah token, kecepatan token/detik, dan memori yang dipakai.
 
 Contoh:
-  python scripts/04_jalankan_soal_uji.py --model llama3.2:3b      --nama baseline
+  python scripts/04_jalankan_soal_uji.py --model llama-basa-dasar --nama baseline
   python scripts/04_jalankan_soal_uji.py --model llama-basa       --nama tuned
 """
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 SOAL = ROOT / "data" / "eval" / "soal_uji_50.jsonl"
 KELUAR = ROOT / "results" / "eval"
-OLLAMA = "http://localhost:11434"
+OLLAMA = os.environ.get("OLLAMA_URL", "http://localhost:11435")
 
 # Sama persis dengan SYSTEM_PROMPT di 01_siapkan_dataset.py
 SYSTEM_PROMPT = (

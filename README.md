@@ -40,7 +40,8 @@ flowchart LR
 | Model dasar | Llama 3.2 3B Instruct (cadangan: 1B jika VRAM tidak cukup) |
 | Teknik | SFT dengan QLoRA 4-bit |
 | Hardware | Laptop: NVIDIA GTX 1660 Ti 6GB, RAM 8GB, Windows 11 |
-| Deployment | GGUF Q4_K_M + Ollama |
+| Library | transformers, peft, bitsandbytes (PyTorch 2.14 + CUDA 12.6) |
+| Deployment | GGUF Q4_K_M + Ollama 0.12.11 portable |
 
 ---
 
@@ -49,7 +50,18 @@ flowchart LR
 ```
 llama-basa/
 ├── scripts/
-│   └── 01_siapkan_dataset.py      # Langkah 1: unduh, bersihkan, split, EDA
+│   ├── 00_pecah_shard.py          # memecah bobot model agar muat di RAM kecil
+│   ├── 01_siapkan_dataset.py      # Langkah 1: unduh, bersihkan, split, EDA
+│   ├── 02_finetune.py             # Langkah 2–3: smoke test dan training QLoRA
+│   ├── 03_ekspor_ollama.py        # Langkah 4: gabung adapter, buat model Ollama
+│   ├── 04_jalankan_soal_uji.py    # Langkah 5: jalankan 50 soal uji
+│   ├── 05_nilai_evaluasi.py       # Langkah 5: skor otomatis dan lembar penilaian buta
+│   └── mulai_ollama.ps1           # menyalakan server Ollama untuk proyek ini
+├── app.py                          # Langkah 6: demo chat (Streamlit)
+├── notebooks/Llama_Basa.ipynb      # semua langkah dalam satu notebook
+├── deploy/                         # Modelfile Ollama
+├── adapter/                        # adapter LoRA hasil training
+├── TUGAS_LANJUTAN.md               # serah terima pekerjaan
 ├── data/
 │   ├── processed/                  # train/val/test.jsonl (format chat) + statistik.json
 │   └── validasi/                   # file untuk dicek/diisi penutur Sunda
@@ -142,9 +154,179 @@ Skrip otomatis menerapkan kedua hasil itu saat dijalankan ulang.
 
 ---
 
-## Langkah 2–6 (menyusul)
-2. Baseline & smoke test: menyimpan jawaban model sebelum di-fine-tune dan memilih 3B atau 1B
-3. Fine-tuning QLoRA
-4. Export GGUF & deployment Ollama
-5. Evaluasi baseline vs tuned
-6. Demo
+## Instalasi
+
+Butuh Python 3.11 ke atas, GPU NVIDIA 6 GB, ruang disk sekitar 30 GB, dan PowerShell.
+
+```powershell
+python -m venv .venv --system-site-packages
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cu126
+pip install transformers peft bitsandbytes accelerate safetensors matplotlib streamlit "jinja2>=3.1.6"
+pip install -r requirements-data.txt
+```
+
+Cek GPU terbaca (harus mencetak `True`):
+```powershell
+python -c "import torch; print(torch.cuda.is_available())"
+```
+
+**Model dasar.** Kami memakai `unsloth/Llama-3.2-3B-Instruct` (salinan Llama 3.2 Instruct yang bisa diunduh tanpa token). Berkasnya disimpan di `%USERPROFILE%\llama-basa-models\base-3b`, **di luar** folder proyek agar tidak ikut tersinkron OneDrive. Setelah terunduh, pecah menjadi potongan kecil:
+```powershell
+python scripts/00_pecah_shard.py
+```
+
+---
+
+## Langkah 2: Smoke test dan baseline
+
+**Penanggung jawab:** Anggota 2 (ML Engineer)
+
+Sebelum training berjam-jam, jalankan 20 langkah untuk memastikan model muat di VRAM dan loss turun:
+```powershell
+python scripts/02_finetune.py --model 3b --max_steps 20 --nama smoke_3b
+```
+
+| Hasil smoke test (3B) | Nilai |
+|---|---|
+| VRAM puncak | 4,61 GB dari 6 GB |
+| Val loss | 3,73 → 2,85 |
+| Lama 20 langkah | ±16 menit |
+
+Model 3B muat, jadi cadangan 1B tidak dipakai.
+
+**Baseline** adalah model yang sama tanpa adapter. Sebelum fine-tuning, jawabannya sering hanya mengulang pertanyaan atau tidak bermakna.
+
+---
+
+## Langkah 3: Fine-tuning QLoRA
+
+**Penanggung jawab:** Anggota 2
+
+```powershell
+python scripts/02_finetune.py --model 3b --epochs 1 --nama llama-basa-3b --ulang_loma 3 --val_max 100
+```
+
+**Cara kerjanya.** Bobot model dasar dikuantisasi 4-bit (NF4) dan dibekukan. Yang dilatih hanya adapter LoRA kecil yang ditempel pada lapisan attention dan MLP. Loss hanya dihitung pada jawaban asisten.
+
+| Parameter | Nilai |
+|---|---|
+| LoRA rank / alpha / dropout | 16 / 32 / 0 |
+| Parameter dilatih | 24,3 juta dari 3,24 miliar (0,75%) |
+| Learning rate | 2e-4, turun linear, warmup 10 langkah |
+| Batch | 2 × akumulasi gradien 4 |
+| Panjang maksimum | 1024 token |
+| Optimizer | AdamW 8-bit (paged) |
+| Data latih | 6.723 (data loma diulang 3× karena jumlahnya sedikit) |
+| Epoch / langkah | 1 / 841 |
+| Lama | ±5,5 jam (GTX 1660 Ti, termasuk dua kali lanjut dari checkpoint) |
+| VRAM puncak | 4,93 GB |
+
+### Hasil
+
+| | Sebelum | Sesudah |
+|---|---|---|
+| Val loss | 3,64 | **1,28** |
+| Perplexity | 38,0 | **3,6** |
+
+![Kurva loss](results/llama-basa-3b/loss_curve.png)
+
+Val loss turun halus: 1,98 (langkah 100), 1,60 (300), 1,42 (500), 1,29 (800). Tidak ada tanda overfitting. Penurunan yang sudah sangat landai di akhir menunjukkan 1 epoch cukup. Val loss dihitung pada 100 contoh validasi agar training tidak terlalu lama.
+
+### Analisis contoh jawaban
+Semua contoh ada di [contoh_jawaban.jsonl](results/llama-basa-3b/contoh_jawaban.jsonl).
+
+| Prompt (inti) | Sebelum | Sesudah | Catatan |
+|---|---|---|---|
+| Lemeskeun "Kuring teu boga waktu." | mengulang pertanyaan | Hapunten, abdi teu kagungan waktos. | benar |
+| Lomakeun "Abdi émut kénéh." | mengulang instruksi | Kuring émut kénéh. | berubah ke loma, "émut" masih lemes |
+| Lomakeun "Abdi henteu hoyong ngarépotkeun batur." | kacau | Kuring embung ngarépotkeun batur. | benar |
+| Lemeskeun "Leungeunna kotor ku taneuh." | "Leungeun kotor." | menambah kalimat yang tidak bermakna | salah |
+| Talatah ka dosen: nyusul bimbingan énjing | mengulang | sopan, tetapi maksudnya berubah jadi minta bimbingan | kurang tepat |
+| Naon ari gunung? | kacau | definisi berputar dan keliru | halusinasi |
+
+**Kesimpulan:** perubahan tingkat bahasa untuk kalimat pendek membaik jauh. Kalimat situasi bebas dan pertanyaan pengetahuan masih sering meleset, karena data latihnya didominasi contoh pendek.
+
+---
+
+## Langkah 4: Deployment ke Ollama
+
+**Penanggung jawab:** Anggota 3 (Deployment)
+
+Ollama 0.40 di Windows kami tidak bisa mengimpor hasil training (lihat tabel masalah), sehingga dipakai **Ollama 0.12.11 portable**. Unduh `ollama-windows-amd64.zip` dari [halaman rilis resmi](https://github.com/ollama/ollama/releases/tag/v0.12.11), lalu ekstrak ke `%USERPROFILE%\llama-basa-models\ollama-0.12.11`.
+
+Terminal pertama (biarkan terbuka):
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/mulai_ollama.ps1
+```
+Terminal kedua:
+```powershell
+python scripts/03_ekspor_ollama.py
+```
+
+Skrip ini:
+1. menggabungkan adapter ke bobot dasar (`W = W + alpha/rank · B·A`) satu tensor per waktu, sehingga muat di RAM 8 GB;
+2. membuat `llama-basa` (hasil training) dan `llama-basa-dasar` (tanpa training), keduanya GGUF **Q4_K_M** dengan template dan parameter yang sama.
+
+---
+
+## Langkah 5: Evaluasi baseline vs tuned
+
+**Penanggung jawab:** Anggota 4 (Writer & QA)
+
+> **Status: belum dijalankan.** Soal dan skrip sudah siap. Lihat [TUGAS_LANJUTAN.md](TUGAS_LANJUTAN.md).
+
+50 soal uji ([soal_uji_50.jsonl](data/eval/soal_uji_50.jsonl)) tidak muncul di data latih. Kedua model diuji dengan system prompt, template, kuantisasi, dan parameter yang sama (temperature 0, seed 42).
+
+```powershell
+python scripts/04_jalankan_soal_uji.py --model llama-basa-dasar --nama baseline
+python scripts/04_jalankan_soal_uji.py --model llama-basa --nama tuned
+python scripts/05_nilai_evaluasi.py --buat_lembar
+```
+Isi `results/eval/penilaian_buta.csv` (2 penilai, skala 1-5, 6 aspek; model disamarkan menjadi A/B), lalu:
+```powershell
+python scripts/05_nilai_evaluasi.py
+```
+Skor otomatis yang dihitung: ketepatan register, campur bahasa, chrF terhadap referensi, token/detik, dan memori.
+
+---
+
+## Langkah 6: Demo
+
+> **Status:** aplikasi sudah ditulis, belum diuji.
+
+```powershell
+streamlit run app.py
+```
+Tampilan chat dengan mode perbandingan sebelum/sesudah berdampingan dan kecepatan token/detik. Versi terminal:
+```powershell
+$env:OLLAMA_HOST="127.0.0.1:11435"; & "$HOME\llama-basa-models\ollama-0.12.11\ollama.exe" run llama-basa
+```
+
+---
+
+## Masalah yang ditemui dan solusinya
+
+| Masalah | Penyebab | Solusi |
+|---|---|---|
+| Python berhenti dengan kode `0xc0000374` | pyarrow versi global bentrok saat diimpor setelah torch | pasang pyarrow, pandas, scipy di dalam `.venv` |
+| Instalasi Unsloth macet | — | ganti dengan transformers + peft + bitsandbytes |
+| Error template jinja | jinja2 terlalu lama | `pip install "jinja2>=3.1.6"` |
+| Error `triton` tidak ditemukan | kernel tambahan tidak tersedia di Windows | `use_kernels=False` |
+| `os error 1455` (paging file kecil) | memuat shard 5 GB sekaligus | pecah bobot dengan `00_pecah_shard.py` |
+| `WinError 1450` di tengah training | accelerate memindai modul `lomo_optim` tiap langkah | pemindaian dimatikan di `02_finetune.py` |
+| CUDA out of memory sesekali | VRAM dipakai aplikasi lain | tutup aplikasi lain; training lanjut otomatis dari checkpoint |
+| Training sangat lambat | laptop panas, GPU menurunkan kecepatan | beri pendingin, pakai mode daya High performance |
+| 528 baris dataset rusak | kolom tergeser dan kutip tidak berpasangan | parser perbaikan di `01_siapkan_dataset.py` |
+| Unduhan model sering putus | koneksi | lanjutkan per bagian, lalu cocokkan sha256 |
+| `ollama pull` gagal (redirect IPv6) | jaringan sementara | ulangi beberapa saat kemudian |
+| `unsupported --quantize q4_K_M`, `MLX runtime is not available`, `LoRA adapters are no longer supported` | Ollama 0.40 mengubah cara impor model | pakai Ollama 0.12.11 portable |
+
+---
+
+## Keterbatasan
+- Evaluasi 50 soal belum dijalankan; perbandingan yang ada baru val loss dan contoh jawaban.
+- Dataset sumber tidak mencantumkan lisensi, jadi hanya dipakai untuk keperluan akademik.
+- Validasi loma/lemes dan 138 pasangan tambahan dikerjakan LLM, **belum dicek penutur asli**.
+- Data latih didominasi kalimat pendek; jawaban panjang dan pengetahuan umum masih sering salah.
+- Hanya 1 epoch dan satu konfigurasi, tanpa pencarian hyperparameter, karena keterbatasan waktu dan perangkat.
