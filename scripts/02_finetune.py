@@ -68,6 +68,8 @@ def args_parser():
     p.add_argument("--eval_every", type=int, default=100)
     p.add_argument("--val_max", type=int, default=300, help="batasi jumlah data val agar evaluasi cepat")
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--ulang_loma", type=int, default=1,
+                   help="data latih kategori 'lemes -> loma' diulang sebanyak ini (hanya train)")
     return p.parse_args()
 
 
@@ -76,16 +78,29 @@ def baca(nama):
         return [json.loads(b) for b in f if b.strip()]
 
 
+def format_prompt(pesan):
+    """Template chat Llama 3 TANPA baris tanggal.
+
+    Template bawaan tokenizer menyisipkan "Today Date: <hari ini>" sehingga data
+    latih berubah tiap hari dan berbeda dengan saat dipakai. Template ini ditulis
+    sama persis di Modelfile Ollama (baseline maupun tuned).
+    """
+    teks = "<|begin_of_text|>"
+    for m in pesan:
+        teks += f"<|start_header_id|>{m['role']}<|end_header_id|>\n\n{m['content']}<|eot_id|>"
+    return teks + "<|start_header_id|>assistant<|end_header_id|>\n\n"
+
+
 class DatasetChat(torch.utils.data.Dataset):
-    """Tokenisasi dengan template chat Llama 3.2; label hanya pada jawaban asisten."""
+    """Tokenisasi dengan template di atas; label hanya pada jawaban asisten."""
 
     def __init__(self, baris, tok, max_seq):
         self.contoh = []
         dipotong = 0
         for b in baris:
             pesan = b["messages"]
-            prompt = tok.apply_chat_template(pesan[:-1], tokenize=False, add_generation_prompt=True)
-            penuh = tok.apply_chat_template(pesan, tokenize=False)
+            prompt = format_prompt(pesan[:-1])
+            penuh = prompt + pesan[-1]["content"] + "<|eot_id|>"
             ids_prompt = tok(prompt, add_special_tokens=False)["input_ids"]
             ids = tok(penuh, add_special_tokens=False)["input_ids"]
             if len(ids) > max_seq:
@@ -165,7 +180,11 @@ def main():
     )
     dilatih, total = model.get_nb_trainable_parameters()
 
-    train = DatasetChat(baca("train"), tok, a.max_seq)
+    train_baris = baca("train")
+    loma = [b for b in train_baris if b["meta"]["kategori"] == "lemes -> loma"]
+    train_baris += loma * (a.ulang_loma - 1)
+    print(f"[info] contoh loma di train: {len(loma)} x {a.ulang_loma}")
+    train = DatasetChat(train_baris, tok, a.max_seq)
     val_baris = baca("val")
     random.Random(a.seed).shuffle(val_baris)
     val = DatasetChat(val_baris[: a.val_max], tok, a.max_seq)
@@ -238,8 +257,48 @@ def main():
         json.dump(ringkasan, f, indent=2)
     with open(hasil / "log_history.json", "w", encoding="utf-8") as f:
         json.dump(riwayat, f, indent=2)
+    contoh_jawaban(model, tok, val_baris, hasil / "contoh_jawaban.jsonl")
     plot_loss(riwayat, sebelum, hasil / "loss_curve.png", a.nama)
     print(json.dumps(ringkasan, indent=2))
+
+
+# Prompt pengembangan (BUKAN bagian dari 50 soal uji) untuk mengecek perilaku model
+PROMPT_DEV = [
+    "Tuliskeun talatah pondok ka dosen yén abdi badé nyusul bimbingan énjing.",
+    "Ajak babaturan diajar bareng di perpustakaan, make basa loma.",
+    "Kumaha cara nawaran nginum ka kolot sacara sopan?",
+    "Naon ari gunung?",
+]
+
+
+def contoh_jawaban(model, tok, val_baris, path):
+    """Jawaban model dasar (adapter dimatikan) vs hasil training, untuk dianalisa."""
+    sistem = val_baris[0]["messages"][0]["content"]
+    soal = []
+    for kat in ("loma -> lemes", "lemes -> loma", "umum"):
+        pilih = [b for b in val_baris if b["meta"]["kategori"] == kat][:6]
+        soal += [(kat, b["messages"][1]["content"], b["messages"][2]["content"]) for b in pilih]
+    soal += [("situasi", q, "") for q in PROMPT_DEV]
+
+    model.eval()
+    model.config.use_cache = True
+
+    def jawab(q):
+        teks = format_prompt([{"role": "system", "content": sistem}, {"role": "user", "content": q}])
+        x = tok(teks, add_special_tokens=False, return_tensors="pt").to(model.device)
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
+            y = model.generate(**x, max_new_tokens=120, do_sample=False,
+                               pad_token_id=tok.pad_token_id,
+                               eos_token_id=tok.convert_tokens_to_ids("<|eot_id|>"))
+        return tok.decode(y[0, x["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+
+    with open(path, "w", encoding="utf-8") as f:
+        for kat, q, ref in soal:
+            with model.disable_adapter():
+                dasar = jawab(q)
+            f.write(json.dumps({"kategori": kat, "prompt": q, "referensi": ref,
+                                "sebelum": dasar, "sesudah": jawab(q)}, ensure_ascii=False) + "\n")
+    print(f"[info] contoh jawaban tersimpan di {path}")
 
 
 def plot_loss(riwayat, sebelum, path, judul):

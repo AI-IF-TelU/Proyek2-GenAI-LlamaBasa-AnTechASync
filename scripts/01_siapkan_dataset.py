@@ -112,6 +112,50 @@ def bersihkan(teks):
     return buka_kutip(teks)
 
 
+KOLOM_MENEMPEL = re.compile(r'"\s*,\s*"')
+KUTIP_SEBELUM_PENJELASAN = re.compile(r"^(['\"])(.+?)\1\s*((?:Pan|Pen)jelasan\s*:)", re.DOTALL)
+
+
+def lepas_kutip_sisa(teks):
+    """Buang tanda " yang tidak berpasangan di awal/akhir (sisa format CSV)."""
+    teks = teks.strip()
+    if teks.count('"') % 2 == 1:
+        if teks.endswith('"'):
+            teks = teks[:-1]
+        elif teks.startswith('"'):
+            teks = teks[1:]
+    return teks.strip()
+
+
+def perbaiki_baris_geser(r):
+    """Sebagian baris sumber kolomnya tergeser:
+    instruction = nomor urut ('"198."'), input = instruksi asli,
+    output = 'input","jawaban'. Bila instruksi asli mengandung koma, ia terpotong:
+    input = 'awal instruksi', output = 'sisa instruksi","input","jawaban'."""
+    ins, inp, out = (str(r.get(k, "")) for k in ("instruction", "input", "output"))
+    geser = False
+    bagian = KOLOM_MENEMPEL.split(out)
+    if re.fullmatch(r"\d+\s*\.?", ins.strip(" \"'")) and inp.strip():
+        geser = True
+        if len(bagian) >= 3:
+            ins, inp, out = inp + "," + bagian[0], bagian[-2], bagian[-1]
+        elif len(bagian) == 2:
+            ins, inp, out = inp, bagian[0], bagian[1]
+        else:
+            ins, inp = inp, ""
+    elif len(bagian) >= 2:
+        geser = True
+        inp = inp if inp.strip() else bagian[0]
+        out = bagian[-1]
+    ins, inp, out = (lepas_kutip_sisa(x) for x in (ins, inp, out))
+    return {"instruction": ins, "input": inp, "output": out}, geser
+
+
+def buka_kutip_penjelasan(teks):
+    """'Jawaban.' Penjelasan: ...  ->  Jawaban.\nPenjelasan: ..."""
+    return KUTIP_SEBELUM_PENJELASAN.sub(lambda m: f"{m.group(2).strip()}\n{m.group(3)}", teks)
+
+
 def normal(teks):
     """Bentuk ringkas untuk membandingkan kalimat (huruf kecil, tanpa tanda baca)."""
     teks = teks.lower().replace("é", "e")
@@ -216,8 +260,12 @@ def main():
 
     # 2-3. Bersihkan dan buang baris rusak
     bersih, buang = [], collections.Counter()
+    geser_total = 0
     for r in mentah:
-        r = {k: bersihkan(r.get(k, "")) for k in ("instruction", "input", "output")}
+        r, geser = perbaiki_baris_geser(r)
+        geser_total += geser
+        r = {k: bersihkan(r[k]) for k in ("instruction", "input", "output")}
+        r["output"] = buka_kutip_penjelasan(r["output"])
         if not r["output"] or not r["instruction"]:
             buang["kosong"] += 1
         elif r["input"] and normal(r["input"]) == normal(r["output"]):
@@ -227,6 +275,7 @@ def main():
         else:
             bersih.append(r)
     stat["dibuang"] = dict(buang)
+    stat["baris_kolom_tergeser_diperbaiki"] = geser_total
 
     # 4. Duplikat
     unik, terlihat = [], set()
@@ -330,10 +379,12 @@ def terapkan_validasi(semua):
     for b in baca_csv(FILE_VALIDASI):
         status = (b.get(KOLOM_STATUS) or "").strip().upper()
         if status:
-            keputusan[b["id"]] = (status, (b.get("koreksi_output") or "").strip())
+            kunci = (normal(b["input"] or b["instruksi"]), normal(b["output"]))
+            keputusan[kunci] = (status, (b.get("koreksi_output") or "").strip())
     hasil = []
     for r in semua:
-        status, koreksi = keputusan.get(r["id"], ("", ""))
+        kunci = (normal(r["input"] or r["instruction"]), normal(r["output"]))
+        status, koreksi = keputusan.get(kunci, ("", ""))
         if status == "BUANG":
             hitung["BUANG"] += 1
             continue

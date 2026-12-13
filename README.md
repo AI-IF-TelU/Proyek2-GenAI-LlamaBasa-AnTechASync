@@ -88,17 +88,18 @@ Skrip mengunduh dataset pada revisi `f859a159…` yang dikunci, sehingga hasilny
 | Tahap | Hasil |
 |---|---|
 | Data mentah | 7.879 baris |
+| Perbaiki baris yang **kolomnya tergeser** (instruksi berisi nomor urut, input dan jawaban menempel) | 528 baris diperbaiki |
 | Bersihkan format: kutip pembungkus `'...'`, `<br>`, tag HTML, `**tebal**`, `\n` yang tertulis sebagai teks | — |
 | Buang output yang sama dengan input | −72 |
-| Buang output yang tercampur bahasa Indonesia | −22 |
+| Buang output yang tercampur bahasa Indonesia | −21 |
 | Buang output kosong | −1 |
-| Buang duplikat persis | −713 |
+| Buang duplikat persis | −724 |
 | Batasi maksimal 3 jawaban per pertanyaan | −5 |
-| **Data asli bersih** | **7.066** |
-| Tambah data **lemes → loma** dengan membalik pasangan loma → lemes yang pendek | +265 |
+| **Data asli bersih** | **7.056** |
+| Tambah data **lemes → loma** dengan membalik pasangan loma → lemes yang pendek | +266 |
 | Buang hasil validasi sampel | −2 |
 | Tambah 138 pasangan loma/lemes baru, masing-masing dua arah | +276 |
-| **Total** | **7.605** |
+| **Total** | **7.596** |
 
 **Kenapa ada data balikan?** Dataset asli hanya berisi arah loma → lemes. Tanpa contoh sebaliknya, model tidak pernah belajar menjawab dalam bahasa loma.
 
@@ -109,14 +110,14 @@ Data dibagi 80/10/10 **per grup kalimat**, menggunakan hash dari kalimat inti. A
 
 | Split | Jumlah |
 |---|---|
-| train | 6.065 |
-| val | 773 |
-| test | 767 |
+| train | 6.081 |
+| val | 764 |
+| test | 751 |
 
 ![Kategori](results/eda_kategori.png)
 ![Panjang teks](results/eda_panjang_teks.png)
 
-Median panjang prompt adalah 10 kata dan median panjang jawaban 15 kata, dengan jawaban terpanjang 132 kata. Karena itu `max_seq_length` 1024 lebih dari cukup.
+Median panjang prompt adalah 11 kata dan median panjang jawaban 15 kata, dengan jawaban terpanjang 132 kata. Karena itu `max_seq_length` 1024 lebih dari cukup.
 
 ### 1.5 Format data (chat)
 Setiap baris `data/processed/*.jsonl`:
@@ -127,7 +128,7 @@ Setiap baris `data/processed/*.jsonl`:
   {"role": "assistant", "content": "Anjeun parantos neda?"}
 ], "meta": {"id": "...", "sumber": "alpaca7k", "kategori": "loma -> lemes"}}
 ```
-Template chat Llama 3.2 diterapkan saat training melalui `tokenizer.apply_chat_template`. System prompt yang sama dipakai juga untuk baseline dan model hasil tuning, supaya perbandingannya adil.
+Saat training dipakai template chat Llama 3 **tanpa baris tanggal** (`format_prompt` di `scripts/02_finetune.py`), karena template bawaan menyisipkan tanggal hari itu sehingga data latih berbeda dengan saat model dipakai. System prompt yang sama dipakai juga untuk baseline dan model hasil tuning, supaya perbandingannya adil.
 
 ### 1.6 Validasi data loma/lemes
 
