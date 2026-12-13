@@ -17,7 +17,7 @@ Kelompok **An Tech A Sync**
 
 | Anggota | Nama | Peran |
 |---|---|---|
-| 1 (Ketua) | Mazmur Bryan Dimu Heo | Data Engineer & Prep Specialist |
+| 1 (Ketua) | Mazmur Bryan Dimu Heo | Data Engineer & Prep Specialist, Fine-Tuning, Deployment |
 | 2 | Muhammad Ahsan Raziq Sulthany | ML / Fine-Tuning Engineer |
 | 3 | Zaidan Daffa Abdillah | Deployment & Integration |
 | 4 | Muhammad Mulnawarman | Technical Writer & QA |
