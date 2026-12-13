@@ -24,6 +24,7 @@ import random
 import time
 from pathlib import Path
 
+import accelerate.optimizer
 import torch
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import (
@@ -48,8 +49,18 @@ MODEL = {
 }
 FOLDER_MODEL = Path(os.environ.get("LLAMA_BASA_MODELS", Path.home() / "llama-basa-models"))
 for _k in MODEL:
-    if (FOLDER_MODEL / f"base-{_k}" / "config.json").exists():
-        MODEL[_k] = str(FOLDER_MODEL / f"base-{_k}")
+    # "-kecil": bobot dipecah jadi file +-400MB, supaya muat di RAM/pagefile kecil
+    # (menghindari Windows os error 1455 saat memuat shard 5GB).
+    for _nama in (f"base-{_k}-kecil", f"base-{_k}"):
+        if (FOLDER_MODEL / _nama / "config.json").exists():
+            MODEL[_k] = str(FOLDER_MODEL / _nama)
+            break
+
+
+# accelerate memanggil importlib.find_spec("lomo_optim") di SETIAP optimizer step.
+# Di Windows dengan RAM kecil, pemindaian folder berulang ini bisa gagal
+# (WinError 1450) dan menghentikan training. LOMO tidak dipakai, jadi dimatikan.
+accelerate.optimizer.is_lomo_available = lambda: False
 
 
 def args_parser():
@@ -66,6 +77,7 @@ def args_parser():
     p.add_argument("--batch", type=int, default=2)
     p.add_argument("--accum", type=int, default=4)
     p.add_argument("--eval_every", type=int, default=100)
+    p.add_argument("--save_every", type=int, default=25, help="simpan checkpoint tiap N langkah")
     p.add_argument("--val_max", type=int, default=300, help="batasi jumlah data val agar evaluasi cepat")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--ulang_loma", type=int, default=1,
@@ -165,6 +177,7 @@ def main():
         ),
         dtype=dtype,
         device_map={"": 0},
+        use_kernels=False,  # kernel Hub butuh "triton" (tidak ada di Windows)
     )
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     model = get_peft_model(
@@ -207,7 +220,7 @@ def main():
         eval_strategy="steps",
         eval_steps=a.eval_every,
         save_strategy="steps",
-        save_steps=a.eval_every,
+        save_steps=a.save_every,
         save_total_limit=2,
         seed=a.seed,
         report_to="none",
