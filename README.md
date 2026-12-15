@@ -274,8 +274,6 @@ Skrip ini:
 
 **Penanggung jawab:** Anggota 4 (Writer & QA)
 
-> **Status: belum dijalankan.** Soal dan skrip sudah siap. Lihat [TUGAS_LANJUTAN.md](TUGAS_LANJUTAN.md).
-
 50 soal uji ([soal_uji_50.jsonl](data/eval/soal_uji_50.jsonl)) tidak muncul di data latih. Kedua model diuji dengan system prompt, template, kuantisasi, dan parameter yang sama (temperature 0, seed 42).
 
 ```powershell
@@ -283,17 +281,50 @@ python scripts/04_jalankan_soal_uji.py --model llama-basa-dasar --nama baseline
 python scripts/04_jalankan_soal_uji.py --model llama-basa --nama tuned
 python scripts/05_nilai_evaluasi.py --buat_lembar
 ```
-Isi `results/eval/penilaian_buta.csv` (2 penilai, skala 1-5, 6 aspek; model disamarkan menjadi A/B), lalu:
+Isi `results/eval/penilaian_buta.csv` (skala 1-5, 6 aspek; model disamarkan menjadi A/B), lalu:
 ```powershell
 python scripts/05_nilai_evaluasi.py
 ```
 Skor otomatis yang dihitung: ketepatan register, campur bahasa, chrF terhadap referensi, token/detik, dan memori.
 
+### Hasil evaluasi
+
+#### Metrik otomatis & kinerja ([ringkasan_evaluasi.json](results/eval/ringkasan_evaluasi.json))
+
+| Metrik | Baseline (`llama-basa-dasar`) | Tuned (`llama-basa`) |
+|---|---|---|
+| Ketepatan register (total) | 12,5% | **85,0%** |
+| Ketepatan register *lemes* | 0,0% | **95,8%** |
+| Ketepatan register *loma* | 31,2% | **68,8%** |
+| Campur bahasa (daftar kata ID/EN) | 4,31% | **0,0%** |
+| chrF rata-rata vs referensi | 21,3 | **65,1** |
+| Panjang jawaban rata-rata | 62,4 token | 37,2 token |
+| Kecepatan inferensi | 9,27 token/detik | **9,92 token/detik** |
+| Memori model | 2,09 GB | 2,09 GB |
+
+*(Catatan: `campur_bahasa_%` hanya mengecek daftar kata tertentu di `05_nilai_evaluasi.py`, sehingga campur kata di luar daftar tersebut dinilai lewat aspek manual `konsistensi_bahasa`.)*
+
+![Perbandingan otomatis](results/eval/perbandingan_otomatis.png)
+
+#### Penilaian buta manual skala 1–5 (1 penilai)
+
+| Aspek | Baseline (`llama-basa-dasar`) | Tuned (`llama-basa`) |
+|---|---|---|
+| Ikut instruksi | 1,10 | **3,28** |
+| Ketepatan makna | 1,18 | **2,94** |
+| Konsistensi bahasa | 2,22 | **4,84** |
+| Tata bahasa | 1,52 | **3,92** |
+| Kealamian | 1,12 | **3,58** |
+| Kesesuaian register | 1,20 | **3,94** |
+| **Rata-rata** | **1,39** | **3,75** |
+
+![Perbandingan manual](results/eval/perbandingan_manual.png)
+
 ---
 
 ## Langkah 6: Demo
 
-> **Status:** aplikasi sudah ditulis, belum diuji.
+> **Status:** sudah diuji secara lokal di Ollama 0.12.11.
 
 ```powershell
 streamlit run app.py
@@ -325,7 +356,7 @@ $env:OLLAMA_HOST="127.0.0.1:11435"; & "$HOME\llama-basa-models\ollama-0.12.11\ol
 ---
 
 ## Keterbatasan
-- Evaluasi 50 soal belum dijalankan; perbandingan yang ada baru val loss dan contoh jawaban.
+- Penilaian buta manual pada 50 soal uji baru diisi oleh 1 penilai (belum divalidasi oleh 2 penilai dan penutur asli).
 - Dataset sumber tidak mencantumkan lisensi, jadi hanya dipakai untuk keperluan akademik.
 - Validasi loma/lemes dan 138 pasangan tambahan dikerjakan LLM, **belum dicek penutur asli**.
 - Data latih didominasi kalimat pendek; jawaban panjang dan pengetahuan umum masih sering salah.
