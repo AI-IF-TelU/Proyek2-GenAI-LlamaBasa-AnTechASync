@@ -1,0 +1,7 @@
+{
+  "model": "llama-basa-dasar",
+  "rata_token_per_detik": 9.27,
+  "memori_model_gb": 2.09,
+  "memori_di_gpu_gb": 0.0,
+  "waktu": "2026-12-14 16:48"
+}
