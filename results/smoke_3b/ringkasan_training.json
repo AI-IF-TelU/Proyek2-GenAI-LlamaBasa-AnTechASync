@@ -1,0 +1,33 @@
+{
+  "model": "C:\\Users\\Ahsan\\llama-basa-models\\base-3b-kecil",
+  "konfigurasi": {
+    "model": "3b",
+    "nama": "smoke_3b",
+    "epochs": 1,
+    "max_steps": 20,
+    "lr": 0.0002,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "max_seq": 1024,
+    "batch": 2,
+    "accum": 4,
+    "eval_every": 100,
+    "save_every": 25,
+    "val_max": 300,
+    "seed": 42,
+    "ulang_loma": 1
+  },
+  "parameter_dilatih": 24313856,
+  "parameter_total": 3237063680,
+  "jumlah_train": 6081,
+  "jumlah_val_dipakai": 300,
+  "langkah": 20,
+  "val_loss_sebelum": 3.647,
+  "val_loss_sesudah": 2.687,
+  "val_perplexity_sebelum": 38.36,
+  "val_perplexity_sesudah": 14.69,
+  "vram_puncak_gb": 4.53,
+  "durasi_menit": 19.4,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}
