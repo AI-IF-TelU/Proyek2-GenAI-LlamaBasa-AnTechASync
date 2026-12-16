@@ -2,10 +2,9 @@
 
 - **Tanggal Sesi:** 11/12/2026 - 16/12/2026
 - **Anggota:** Mazmur Bryan - Anggota 1 (Ketua, Data Engineer & Prep Specialist, Fine-Tuning, Deployment)
-- **Target Modul:** Perencanaan Proyek 2, persiapan dan validasi data, fine-tuning QLoRA, deployment Ollama
+- **Target Modul:** Perencanaan Proyek 2, persiapan dan validasi data, fine-tuning QLoRA, deployment Ollama, persiapan presentasi, dan finalisasi
 - **Cakupan:** seluruh pekerjaan yang dilakukan pada sesi ketua, termasuk bagian training dan deployment
 - **LLM yang dipakai:** Claude (Claude Code)
-- **Tautan Sesi Chat:** [lampirkan ekspor transkrip sesi Claude Code]
 - **Konteks untuk LLM:** dokumen `Panduan Proyek 2 - Local LLM.docx` dan `Llama_Basa_Concept_and_Execution_Plan.pdf`
 
 > Catatan: prompt pada log ini sudah dirapikan ke bahasa Indonesia baku. Susunan kalimatnya tidak sama persis dengan percakapan asli, tetapi maksudnya tetap.
@@ -19,13 +18,16 @@
 | Memberikan dokumen tugas dan konsep, lalu menentukan peran, perangkat, dan format publikasi | Merangkum tugas, mengajukan pertanyaan keputusan, dan memeriksa kondisi laptop |
 | Memilih dataset utama dan mengizinkan penyesuaian | Mengaudit dataset dan menulis skrip pembersihan |
 | Menyetujui pembuatan repo dan alur kerja seperti Proyek 1 | Menyusun struktur repo, README, dan log |
+| Mengarahkan training dan menyetujui perangkat lunak untuk deployment | Menjalankan training QLoRA dan membuat model di Ollama |
+| Memeriksa hasil anggota lain dan memutuskan merge | Memverifikasi hasil evaluasi dan melakukan merge |
+| Menentukan isi dan tingkat kesederhanaan slide | Merevisi slide di Canva dan menjelaskan materi presentasi |
 
 ---
 
 ## KEPUTUSAN KETUA
 
 1. **Proyek baru dengan kelompok yang sama** seperti Proyek 1.
-2. **Pembagian peran** mengikuti urutan Proyek 1: A1 Mazmur Bryan (Data), A2 Ahsan (ML), A3 Zaidan (Deployment), A4 Mulnawarman (Writer & QA).
+2. **Pembagian peran** mengikuti urutan Proyek 1: A1 Mazmur Bryan (Data), A2 Ahsan (ML), A3 Zaidan (Deployment), A4 Mulnawarman (Writer & QA). Dalam pelaksanaannya, ketua juga mengerjakan fine-tuning dan deployment.
 3. **Perangkat training:** laptop sendiri (GTX 1660 Ti 6GB, RAM 8GB), bukan Colab atau Kaggle. Pilihan model 3B atau 1B ditentukan lewat smoke test.
 4. **Publikasi:** README Markdown dan slide PPTX.
 5. **Dataset:** memakai `alpaca-sundanese-7k-cleaned` dan menyesuaikannya bila perlu.
@@ -137,7 +139,7 @@ Jalur validasi juga ditambahkan: `validasi_loma_lemes.csv` (100 sampel) dan `tam
 - **Kejadian:** laptop mati mendadak dua kali ketika 50 soal uji dijalankan dengan GPU. Windows mencatat mati tidak wajar tanpa layar biru. Penyebab belum dipastikan (diduga panas atau daya).
 - **Prompt:**
   > "Jangan lanjutkan dahulu."
-- **Tindakan:** semua proses model dihentikan. Evaluasi belum dijalankan.
+- **Tindakan:** semua proses model dihentikan. Evaluasi kemudian dijalankan oleh anggota 2 di laptopnya (lihat tahap 12).
 
 ### 11. Serah Terima
 - **Prompt:**
@@ -169,4 +171,4 @@ Jalur validasi juga ditambahkan: `validasi_loma_lemes.csv` (100 sampel) dan `tam
 
 ---
 
-**Commit terkait:** a6de92c, 23ca450, 00d8597, 70bc79c, cb5d87e, 0bdc661, faaace3, 979babd, 9104bd4
+**Commit terkait:** a6de92c, 23ca450, 00d8597, 70bc79c, cb5d87e, 0bdc661, faaace3, 979babd, 9104bd4, ba9ada2
