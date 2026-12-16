@@ -311,12 +311,12 @@ Skor otomatis yang dihitung: ketepatan register, campur bahasa, chrF terhadap re
 | Aspek | Baseline (`llama-basa-dasar`) | Tuned (`llama-basa`) |
 |---|---|---|
 | Ikut instruksi | 1,10 | **3,28** |
-| Ketepatan makna | 1,18 | **2,94** |
-| Konsistensi bahasa | 2,22 | **4,84** |
-| Tata bahasa | 1,52 | **3,92** |
-| Kealamian | 1,12 | **3,58** |
-| Kesesuaian register | 1,20 | **3,94** |
-| **Rata-rata** | **1,39** | **3,75** |
+| Ketepatan makna | 1,10 | **2,90** |
+| Konsistensi bahasa | 2,16 | **4,64** |
+| Tata bahasa | 1,50 | **3,88** |
+| Kealamian | 1,12 | **3,54** |
+| Kesesuaian register | 1,18 | **3,80** |
+| **Rata-rata** | **1,36** | **3,67** |
 
 ![Perbandingan manual](results/eval/perbandingan_manual.png)
 

@@ -10,13 +10,13 @@
     "memori_model_gb": 2.09,
     "manual_1sd5": {
       "ikut_instruksi": 1.1,
-      "ketepatan_makna": 1.18,
-      "konsistensi_bahasa": 2.22,
-      "tata_bahasa": 1.52,
+      "ketepatan_makna": 1.1,
+      "konsistensi_bahasa": 2.16,
+      "tata_bahasa": 1.5,
       "kealamian": 1.12,
-      "kesesuaian_register": 1.2
+      "kesesuaian_register": 1.18
     },
-    "manual_rata2": 1.39
+    "manual_rata2": 1.36
   },
   "tuned": {
     "register_tepat_%": 85.0,
@@ -29,12 +29,12 @@
     "memori_model_gb": 2.09,
     "manual_1sd5": {
       "ikut_instruksi": 3.28,
-      "ketepatan_makna": 2.94,
-      "konsistensi_bahasa": 4.84,
-      "tata_bahasa": 3.92,
-      "kealamian": 3.58,
-      "kesesuaian_register": 3.94
+      "ketepatan_makna": 2.9,
+      "konsistensi_bahasa": 4.64,
+      "tata_bahasa": 3.88,
+      "kealamian": 3.54,
+      "kesesuaian_register": 3.8
     },
-    "manual_rata2": 3.75
+    "manual_rata2": 3.67
   }
 }

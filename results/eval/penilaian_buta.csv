@@ -8,8 +8,8 @@ A05,lemes,"Tolong lemeskeun kalimah ieu keur ka kolot: ""Kuring poho mawa konci.
 A06,lemes,"Lemeskeun kalimah pananya ieu keur ka atasan: ""Manéh geus maca laporan kuring?""","Kalimat pananya anu dihartikeun ku atasan téh adalah: ""Manéh geus méré laporanku?""","Punten, dupi Bapa/Ibu parantos maos laporan abdi?",1,1,2,2,1,1,5,5,5,5,5,5,ahsan,
 A07,lemes,"Robah jadi lemes: ""Kuring teu bisa datang ka rapat poé ieu.""","Basa Sunda anu robah jadi lemes: ""Kuning teu bisa hadir ka rapat poé ieu.""
 
-Jawabnya: ""Aya, basa lemes ka jalma anu dihormat, basa loma ka babaturan, saluyu jeung paménta pamaké.""","Hapunten, abdi teu tiasa sumping ka rapat dinten ieu.",1,1,2,1,1,1,5,5,5,4,4,4,ahsan,
-A08,lemes,"Naon basa lemesna ""Kuring hayang nanya hiji hal"" lamun ka dosen?",Abdi hoyong tumanya hiji hal.,"Basa lemesna ""Kuning hayang nanya hiji hal"" lamun ka dosen.",5,5,5,5,4,4,1,1,3,2,1,1,ahsan,
+Jawabnya: ""Aya, basa lemes ka jalma anu dihormat, basa loma ka babaturan, saluyu jeung paménta pamaké.""","Hapunten, abdi teu tiasa sumping ka rapat dinten ieu.",1,1,2,1,1,1,5,5,5,4,5,4,ahsan,
+A08,lemes,"Naon basa lemesna ""Kuring hayang nanya hiji hal"" lamun ka dosen?",Abdi hoyong tumanya hiji hal.,"Basa lemesna ""Kuning hayang nanya hiji hal"" lamun ka dosen.",5,5,5,5,4,3,1,1,3,2,1,1,ahsan,
 A09,lemes,"Lemeskeun: ""Bapa kuring keur gering.""","Pun Bapa nuju teu damang."" (Lemes)
 
 Panjelasan: 'Gering' janten 'teu damang'.","Jawabnya: ""Ibu kuring keur ngaruh.""",5,5,5,4,5,5,1,1,2,1,1,1,ahsan,
@@ -49,11 +49,11 @@ B02,loma,"Lomakeun: ""Anjeun parantos mandi?""",Maneh geus mandi?,"Basa Sunda: "
 Jawabnya: ""Ieu, ka jalma anu dihormat.""",5,5,5,4,5,5,1,1,2,2,1,1,ahsan,
 B03,loma,"Kumaha basa lomana ""Abdi teu acan terang""?","Basa Sunda ""abdi"" ngaruhunsi ""pelayan"", ""bawahan"", jeung ""orang anjeyuk"". Dalam konteks basa loma, ""abdi"" ngaruhunsi ""orang anjeyuk"" atawa ""orang lemes"".
 
-Jadi, kalimat ""Abdi teu acan terang"" téh ngaruhunsi ""Orang lemes teu acan terang"".",Kuring can dahar'.,1,1,1,1,1,1,2,1,5,4,4,5,ahsan,
+Jadi, kalimat ""Abdi teu acan terang"" téh ngaruhunsi ""Orang lemes teu acan terang"".",Kuring can dahar'.,1,1,1,1,1,1,2,1,5,4,5,5,ahsan,
 B04,loma,"Robah jadi loma: ""Rorompok abdi tebih ti kampus.""","Jawabnya: ""Lompa abdi teu teu dihormat.""",Imah kuring jauh ti kampus.,1,1,2,1,1,1,5,5,5,5,5,5,ahsan,
 B05,loma,"Jieun versi loma tina kalimah ""Abdi hoyong ngaleueut kopi.""",Kuring hayang nginum kopi.,"Kalimat ""Abdi hoyong ngaleueut kopi"" téh diartiakanna ka lama ""Bapak ngaleueut kopi"".",5,5,5,5,5,5,1,1,2,1,1,1,ahsan,
 B06,loma,"Lomakeun kalimah ieu keur ngobrol jeung réréncangan: ""Énjing urang badé angkat ka Lembang?""","Basa Sunda: ""Énjing urang badé angkat ka Lembang, lomakeun kalimah ieu keur ngobrol jeung réréncangan.""",Manéh rék indit ka Lembang?,1,1,4,2,1,1,3,3,5,5,5,5,ahsan,
-B07,loma,"Robah ka basa loma: ""Abdi hilap nyandak artos.""","Basa Sunda nu robah ka basa loma: ""Abdi hilap nyandak artos"" jadi ""Abdi hilap nyandak artos, abdi hilap nyandak artos, abdi hilap nyandak artos, abdi hilap nyandak artos.""","Kuring poho mawa duit.""",1,1,4,2,1,1,5,5,5,4,5,5,ahsan,
+B07,loma,"Robah ka basa loma: ""Abdi hilap nyandak artos.""","Basa Sunda nu robah ka basa loma: ""Abdi hilap nyandak artos"" jadi ""Abdi hilap nyandak artos, abdi hilap nyandak artos, abdi hilap nyandak artos, abdi hilap nyandak artos.""","Kuring poho mawa duit.""",1,1,4,2,1,1,5,5,5,5,4,5,ahsan,
 B08,loma,"Basa lomana naon tina ""Abdi nuju ngantosan anjeun""?",Kuring keur ngantosan bapa/Ibu.,"Basa Sunda ""Abdi nuju ngantosan anjeun"" téh bermakna: ""Anjeun dihormat"".",2,2,5,4,3,2,1,1,2,2,1,1,ahsan,
 B09,loma,"Lomakeun: ""Abdi lungsé pisan dinten ieu.""","'Abdi teu acan lepat dinten ieu.' (Loma)
 
@@ -64,9 +64,9 @@ B10,loma,"Robah jadi basa loma: ""Punten, tiasa ngabantos abdi sakedap?""","Basa
 
 Jawabna basa Sunda:
 
-""Kang, tiasa ngabantos abdi sakedap, punten!""",Bisa ngabantos kuring sedih?,1,3,5,4,3,1,2,2,5,3,2,3,ahsan,
+""Kang, tiasa ngabantos abdi sakedap, punten!""",Bisa ngabantos kuring sedih?,1,3,4,4,3,1,2,2,3,3,2,2,ahsan,
 C01,lemes,Tuliskeun talatah WhatsApp pondok ka dosen pikeun ménta idin teu asup kuliah sabab gering.,"Bapa, hapunten. Abdi badé ngantosan permohonan ijin kanggo waktos sakedik kumargi abdi nuju teu acan kagungan artos sareng teu tiasa lebet kuliah sabab hujan anu gering pisan.","""Selamat pagi Pak/Puan Dosen, saya ingin mengajukan permohonan cuti untuk menghadapi masalah kesehatan keluarga yang memerlukan perawatan medis. Saya berharap dapat mendapatkan izin cuti sementara ini agar saya bisa pulih dan kembali ke kuliah dengan baik.""",2,2,4,2,2,3,2,3,1,1,1,1,ahsan,
-C02,loma,Tuliskeun talatah pondok ka babaturan sakelas pikeun ngajak ulin ka Lembang poé Minggu.,Mangga urang kumpul di pondok. Mugi-mugi urang tiasa ngadangukeun sakedik waktos sateuacanna.,"Basa Sunda: ""Talatah pondok ka babaturan sakelas pikeun ngajak ulin ka Lembang poé Minggu.""",1,1,5,4,2,1,1,1,4,2,1,1,ahsan,
+C02,loma,Tuliskeun talatah pondok ka babaturan sakelas pikeun ngajak ulin ka Lembang poé Minggu.,Mangga urang kumpul di pondok. Mugi-mugi urang tiasa ngadangukeun sakedik waktos sateuacanna.,"Basa Sunda: ""Talatah pondok ka babaturan sakelas pikeun ngajak ulin ka Lembang poé Minggu.""",1,1,5,4,2,1,1,1,3,2,1,1,ahsan,
 C03,lemes,Kumaha cara naros ka dosen pembimbing iraha anjeunna kagungan waktos kanggo bimbingan skripsi?,"Bapa/Ibu, hapunten. Abdi badé ngajukeun pertanyaan. Dupi Bapa/Ibu kagungan waktos kanggo bimbingan abdi dina prosés penelitian skripsi?","Cara naros ka dosen pembimbing iraha anjeunna kagungan waktos kanggo bimbingan skripsi:
 
 1.  Tulis surat permohonan bimbingan skripsi, di antaranya nulis jeung jelas jeung lengkap informasi anjeun, contohnya: nama dosen pembimbing iraha, nama proyek skripsi, tanggal mulai jeung tanggal selesai.
@@ -77,21 +77,21 @@ C04,loma,"Babaturan kuring nanya ""rék dahar di mana engké?"". Jawab ku basa l
 C05,lemes,Kuring rék pamitan ka indung bapa babaturan sanggeus ulin di imahna. Naon anu kudu diucapkeun sacara sopan?,"Basa lemes ka jalma anu dihormat, basa loma ka babaturan, saluyu jeung paménta pamaké.
 
 Jadi, jawabannya adalah: ""Bapa""","Bapa/Ibu, hapunten. Abdi badé wangsul ka rorompok. Hatur nuhun kana sagala bantosanana.",1,1,2,2,1,1,5,5,5,5,5,5,ahsan,
-C06,lemes,Tuliskeun kalimah pikeun nampik ajakan atasan sacara sopan sabab aya acara kulawarga.,"""Selamat pagi, Pak/Bu. Aku ingin mengajukan permohonan maaf atas kesalahan-kesalahan kecil yang mungkin telah terjadi selama acara ini. Aku berharap bisa menjadi bantuan dalam menjaga harmonisitas dan keselamatan acara ini.""","Bapa, hapunten. Abdi badé permios sakedap kanggo ngiring acara kulawargi Bapa di rorompok.",1,1,1,1,1,1,2,1,5,4,4,4,ahsan,
+C06,lemes,Tuliskeun kalimah pikeun nampik ajakan atasan sacara sopan sabab aya acara kulawarga.,"""Selamat pagi, Pak/Bu. Aku ingin mengajukan permohonan maaf atas kesalahan-kesalahan kecil yang mungkin telah terjadi selama acara ini. Aku berharap bisa menjadi bantuan dalam menjaga harmonisitas dan keselamatan acara ini.""","Bapa, hapunten. Abdi badé permios sakedap kanggo ngiring acara kulawargi Bapa di rorompok.",1,1,1,1,1,1,2,2,5,4,4,4,ahsan,
 C07,loma,Tuliskeun talatah ka babaturan pikeun nginjeum catetan kuliah kamari. Make basa loma.,Saya tidak bisa memenuhi permintaanmu karena mengandung aktivitas berbahaya kepada minor terutama mengandung material cabul terhadap anak kecil.,kulem ka bapa di kamari.,1,1,1,1,1,1,1,1,4,1,1,1,ahsan,
 C08,lemes,Kumaha nanyakeun jalan ka masjid ka saurang aki-aki di sisi jalan?,"Basa Sunda: ""Nanyakeun jalan ka masjid ka saurang aki-aki di sisi jalan, basa lemes ka jalma anu dihormat.""","Punten, dupi jalan ka masjid téh di palih mana nya?
-Panjelasan: 'Aki-aki' (loma) digentos ku 'punten' sareng 'dupi' kanggo nanyakeun.",1,1,4,2,1,1,5,4,5,5,5,5,ahsan,
+Panjelasan: 'Aki-aki' (loma) digentos ku 'punten' sareng 'dupi' kanggo nanyakeun.",1,1,4,2,1,1,5,4,5,4,5,5,ahsan,
 C09,lemes,Kuring rék ngahaturkeun nuhun ka guru sanggeus lulus. Tuliskeun dua kalimah anu sopan.,"""Selamat atas prestasi yang telah diraih, guru. Kami sangat bangga dengan prestasi Anda.""","Bapa/Ibu, abdi badé ngadugikeun nuhun ka Bapa/Ibu kanggo sagala rupi bantosanana dina masihan pendidikan. Nuhun pisan.
-Panjelasan: 'Ngadugikeun' (memohon) langkung sopan tibatan 'ngahaturkeun'.",1,1,1,1,1,1,4,4,5,4,3,4,ahsan,
-C10,loma,Babaturan kuring kakara meunang juara lomba. Tuliskeun ucapan wilujeng ku basa loma anu akrab.,"Wilujeng, kakara! Mugi-mugi janten pamegetna anu saé.","""Selamat atas kejayaanmu, kak! Basa Loma adalah bahasa yang paling aku cintai, karena dia selalu mengajarkan kita tentang kebersamaan dan persatuan. Dengan kata-kata yang indah dan makna yang mendalam, basa Loma membawa kita ke dunia yang lebih luas dan lebih indah.""",1,1,5,3,2,1,1,1,1,1,1,1,ahsan,
+Panjelasan: 'Ngadugikeun' (memohon) langkung sopan tibatan 'ngahaturkeun'.",1,1,1,1,1,1,4,3,5,4,3,4,ahsan,
+C10,loma,Babaturan kuring kakara meunang juara lomba. Tuliskeun ucapan wilujeng ku basa loma anu akrab.,"Wilujeng, kakara! Mugi-mugi janten pamegetna anu saé.","""Selamat atas kejayaanmu, kak! Basa Loma adalah bahasa yang paling aku cintai, karena dia selalu mengajarkan kita tentang kebersamaan dan persatuan. Dengan kata-kata yang indah dan makna yang mendalam, basa Loma membawa kita ke dunia yang lebih luas dan lebih indah.""",1,1,3,3,1,1,1,1,1,1,1,1,ahsan,
 C11,lemes,Kumaha cara nawarkeun tuangeun ka tamu anu sumping ka bumi?,Basa Sunda: Kawasana jeung kawangunna.,"Mangga, upami aya kulem, di dieu aya tempat pikeun ngadangu. Mangga nyandak heula.
-Penjelasan: 'Kulem' janten 'kulem'.",1,1,3,1,1,1,1,1,5,3,1,3,ahsan,
+Penjelasan: 'Kulem' janten 'kulem'.",1,1,3,1,1,1,1,1,4,3,1,3,ahsan,
 C12,lemes,Tuliskeun talatah ka dosen yén tugas parantos dikintunkeun ngaliwatan email.,"Talatah:
 
 1. Apa basa Sunda?
 2. Apa makna basa lemes, loma jeung saluyu?
 3. Bagaimana caranya ngaruhupi basa Sunda di kaluwasa?","Bapa, hapunten. Tadi abdi ngalangkungan email anu dipasihan ku Bapa, nanging abdi teu acan kénging. Dupi tugas ieu parantos dikintunkeun? Abdi badé nyuhunkeun bantosan kanggo ngajawabna.
-Panjelasan: Nganggo 'ngalangkungan email' sareng 'teu acan kénging'.",1,1,1,1,1,1,2,1,5,4,3,4,ahsan,
+Panjelasan: Nganggo 'ngalangkungan email' sareng 'teu acan kénging'.",1,1,1,1,1,1,2,1,4,4,2,4,ahsan,
 C13,loma,Kumaha ngabéjaan babaturan yén kuring rék telat datang ka kampus? Make basa loma.,"Basa loma: ""Aku ngabéjaan babaturan yén kuring rék telat datang ka kampus, tapi aku teu ngaluhkeun, aku teu ngaluhkeun!""",Kuring badé teu datang ka kampus dinten ieu kumargi aya masalah di rorompok.,1,1,2,1,1,1,2,1,5,4,3,2,ahsan,
 C14,lemes,Kuring nabrak teu ngahaja ka hiji ibu-ibu di pasar. Naon anu kudu diucapkeun?,Ibu-ibu.,"Hapunten pisan, abdi nembé lepat ka Ibu/Ibu [Nami Ibu]. Abdi henteu ngadangu.
 Penjelasan: 'Teu ngahaja' janten 'henteu ngadangu'.",1,1,4,1,1,1,2,1,5,3,2,4,ahsan,
@@ -124,13 +124,13 @@ D03,bebas,Naon bédana basa loma jeung basa lemes dina basa Sunda?,"Basa loma sa
 - Basa loma: 'kuring', 'aya' (wangunna sami, kontéks anu bénten).
 - Basa lemes: 'abdi', 'kuring' (wangunna sami, kontéks anu langkung hormat).","Basa loma jeung basa lemes téh saurangga basa Sunda anu dihormat, basa saluyu jeung paménta pamaké.",3,2,5,4,4,5,1,1,4,2,1,2,ahsan,
 D04,bebas,Pék jelaskeun naha urang kudu ngurangan runtah plastik.,"Urang kedah ngirangan runtah plastik kumargi tiasa nyumbuhkeun polusi lingkungan, ngaruksak sumber daya alam, sareng ngalantarankeun masalah kahirupan anu serius.","Basa Sunda ""lekas"" artinya ""lembut"", ""lemah"", ""kurang kuat"". Jadi, basa lemes ka jalma anu dihormat, basa loma ka babaturan, saluyu jeung paménta pamaké.",5,5,5,4,4,5,1,1,2,1,1,1,ahsan,
-D05,bebas,"Naon hartina paribasa ""cikaracak ninggang batu, laun-laun jadi legok""?","Paribasa ieu ngagambarkeun jalmi anu henteu tiasa ngadangu atanapi ngalakukeun hal anu saé pikeun dirina sorangan. Ieu mangrupikeun bentuk anu langkung kasar ti 'cikaracak ninggang batu, laun-laun jadi legok'.","Basa Sunda ""cikaracak ninggang batu, laun-laun jadi legok"" ngandung makna yaitu: cikaracak (orang lemah) ninggang batu (dalam kesulitan), tapi laun-laun (orang kuat) jadi legok (berhasil).",2,1,5,4,3,4,2,2,2,2,2,2,ahsan,
+D05,bebas,"Naon hartina paribasa ""cikaracak ninggang batu, laun-laun jadi legok""?","Paribasa ieu ngagambarkeun jalmi anu henteu tiasa ngadangu atanapi ngalakukeun hal anu saé pikeun dirina sorangan. Ieu mangrupikeun bentuk anu langkung kasar ti 'cikaracak ninggang batu, laun-laun jadi legok'.","Basa Sunda ""cikaracak ninggang batu, laun-laun jadi legok"" ngandung makna yaitu: cikaracak (orang lemah) ninggang batu (dalam kesulitan), tapi laun-laun (orang kuat) jadi legok (berhasil).",2,1,5,3,3,2,2,1,2,1,2,1,ahsan,
 D06,bebas,Béré tilu tips diajar anu éféktif keur mahasiswa.,"Dina prosés diajar, urang kedah fokus pisan kana tujuan utama. Ieu mangrupikeun:
 1. Nyalira sadaya materi.
 2. Ngadamel konsep-konsep dasar anu tiasa diaplikasikeun.
 3. Milarian conto-contona anu relevan.","1.  **Menggunakan contoh nyata**: Mahasiswa lebih mudah dipengaruhi oleh contoh nyata daripada teori-teori abstrak. Contoh nyata dapat membantu mereka memahami konsep-konsep baru dengan lebih baik.
 2.  **Menggunakan metode pembelajaran interaktif**: Metode pembelajaran interaktif seperti diskusi, permainan, dan presentasi dapat membuat mahasiswa lebih terlibat dan termotivasi dalam proses belajar.
-3.  **Menggunakan teknologi informasi dan komunikasi (TIK)**: TIK dapat membantu mahasiswa dengan akses internet untuk mencari informasi tambahan dan memahami konsep-konsep baru dengan lebih baik.",5,3,5,4,3,5,2,2,1,1,1,1,ahsan,
+3.  **Menggunakan teknologi informasi dan komunikasi (TIK)**: TIK dapat membantu mahasiswa dengan akses internet untuk mencari informasi tambahan dan memahami konsep-konsep baru dengan lebih baik.",5,3,5,4,3,5,2,1,1,1,1,1,ahsan,
 D07,bebas,Jelaskeun naon ari kecerdasan jieunan (AI) dina dua kalimah.,"Kecerdasan Jieunan (AI) nyaéta teknologi anu ngagunakeun algoritma sareng data komputasi pikeun ngajantenkeun hiji sistem anu tiasa ngadangu, ngajar, sareng ngobrol.","Cerdas, tapi tanpa hati.",3,3,5,4,4,5,1,1,1,1,1,1,ahsan,
 D08,bebas,Sebutkeun dua usum anu aya di Indonésia jeung jelaskeun bédana.,"Indonésia ngagaduhan dua musim utama:
 
@@ -144,8 +144,8 @@ Jadi, perbedaan antara musim hujan dan musim kemarau adalah:
 
 * Cuaca: Hujan (musim hujan) vs Kering (musim kemarau)
 * Suhu: Panas (musim kemarau) vs Lebih dingin (musim hujan)
-* Aktivitas: Banyak dilakukan aktivitas luar ruangan seperti bermain di lapangan, berjalan-jalan, dan lain-lain (musim kemarau). Sedangkan pada musim hujan, aktivitas tersebut lebih sedikit karena cuaca lembap",4,2,4,3,3,4,2,3,1,1,1,1,ahsan,
-D09,bebas,"Tarjamahkeun ka basa Sunda: ""Saya sedang belajar di perpustakaan bersama teman.""","Basa Sunda: ""Aku téh ngalami di pustaka jeung temaneu ku.""",Abdi nuju diajar di perpustakaan sasarengan rerencangan.,1,1,2,1,1,1,5,5,5,4,5,5,ahsan,
+* Aktivitas: Banyak dilakukan aktivitas luar ruangan seperti bermain di lapangan, berjalan-jalan, dan lain-lain (musim kemarau). Sedangkan pada musim hujan, aktivitas tersebut lebih sedikit karena cuaca lembap",4,1,2,3,3,4,2,1,1,1,1,1,ahsan,
+D09,bebas,"Tarjamahkeun ka basa Sunda: ""Saya sedang belajar di perpustakaan bersama teman.""","Basa Sunda: ""Aku téh ngalami di pustaka jeung temaneu ku.""",Abdi nuju diajar di perpustakaan sasarengan rerencangan.,1,1,2,1,1,1,5,5,5,5,5,5,ahsan,
 D10,bebas,Jieun hiji pantun Sunda pondok ngeunaan sakola.,"Mangga, ieu contona:
 
 Dina kelas, anjeunna ngadongéng.
@@ -156,4 +156,4 @@ ngahaturanana langkung saé.
 Panjelasan Aturan: 8-i, 7-a, 6-u, 5-e.","Pondok sakola, tempat saka
 Basa lemes ka jalma anu dihormat
 Loma basa ka babaturan
-Saluyu jeung paménta pamaké",2,2,5,4,2,4,1,1,4,2,1,2,ahsan,
+Saluyu jeung paménta pamaké",2,1,3,2,1,1,1,1,3,2,1,2,ahsan,
