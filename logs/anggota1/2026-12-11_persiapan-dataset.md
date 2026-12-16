@@ -1,7 +1,7 @@
 # LOG INTERAKSI LLM - KELOMPOK An Tech A Sync
 
-- **Tanggal Sesi:** 11/12/2026 - 14/12/2026
-- **Anggota:** Mazmur Bryan - Anggota 1 (Ketua, Data Engineer & Prep Specialist)
+- **Tanggal Sesi:** 11/12/2026 - 16/12/2026
+- **Anggota:** Mazmur Bryan - Anggota 1 (Ketua, Data Engineer & Prep Specialist, Fine-Tuning, Deployment)
 - **Target Modul:** Perencanaan Proyek 2, persiapan dan validasi data, fine-tuning QLoRA, deployment Ollama
 - **Cakupan:** seluruh pekerjaan yang dilakukan pada sesi ketua, termasuk bagian training dan deployment
 - **LLM yang dipakai:** Claude (Claude Code)
@@ -146,9 +146,27 @@ Jalur validasi juga ditambahkan: `validasi_loma_lemes.csv` (100 sampel) dan `tam
 
 ---
 
-## BELUM SELESAI
-Uji demo `app.py`, evaluasi 50 soal dan penilaian buta, slide PPTX, serta log anggota lain.
+### 12. Pemeriksaan Hasil Evaluasi
+- **Prompt:**
+  > "Periksa hasil yang di-push anggota 2. Apakah sudah sesuai dan layak di-merge?"
+- **Pemeriksaan:** pull request anggota 2 dibaca, dan ringkasan evaluasi dihitung ulang dengan skrip di `main`. Hasilnya identik.
+- **Hasil:** ketepatan register 12,5% -> 85,0%; chrF 21,3 -> 65,1; rata-rata penilaian buta 1,36 -> 3,67 (1 penilai).
+
+### 13. Persiapan Presentasi
+- **Prompt:**
+  > "Jelaskan proyek ini dari awal dengan bahasa yang sederhana, termasuk istilah-istilahnya, untuk persiapan presentasi."
+- **Respons LLM:** penjelasan dataset, data balikan, QLoRA, loss, perplexity, register, chrF, penilaian buta, dan contoh jawaban untuk pertanyaan dosen.
+
+### 14. Revisi Slide
+- **Prompt:**
+  > "Perbaiki slide di Canva dengan gaya yang tetap sama: tampilkan jumlah dataset dan tautannya, sinkronkan angka antarhalaman, jelaskan data tambahan, dan sederhanakan halaman training."
+- **Perubahan:** halaman 2 (jumlah dan tautan dataset), 3 (istilah), 5 (asal 7.056 menjadi 7.596), 6 (penjelasan QLoRA tanpa angka teknis), 10 (jumlah penilai), dan 12 (langkah berikutnya).
+
+### 15. Finalisasi
+- **Prompt:**
+  > "Push semuanya, merge, dan finalkan."
+- **Hasil:** pull request anggota 2 di-merge, screenshot demo dimasukkan ke README, bug folder `.cache` pada dua skrip diperbaiki, dan dokumen status diperbarui.
 
 ---
 
-**Commit terkait:** a6de92c, 23ca450, 00d8597, 70bc79c, cb5d87e, 0bdc661
+**Commit terkait:** a6de92c, 23ca450, 00d8597, 70bc79c, cb5d87e, 0bdc661, faaace3, 979babd, 9104bd4

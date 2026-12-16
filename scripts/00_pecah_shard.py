@@ -5,7 +5,7 @@ src = os.path.expanduser("~/llama-basa-models/base-3b")
 dst = os.path.expanduser("~/llama-basa-models/base-3b-kecil")
 os.makedirs(dst, exist_ok=True)
 for f in os.listdir(src):
-    if not f.endswith(".safetensors") and f != "model.safetensors.index.json":
+    if os.path.isfile(os.path.join(src, f)) and not f.endswith(".safetensors") and f != "model.safetensors.index.json":
         shutil.copy(os.path.join(src, f), dst)
 BATAS = 400 * 1024**2
 tensor = []

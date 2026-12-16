@@ -302,6 +302,8 @@ Skor otomatis yang dihitung: ketepatan register, campur bahasa, chrF terhadap re
 | Kecepatan inferensi | 9,27 token/detik | **9,92 token/detik** |
 | Memori model | 2,09 GB | 2,09 GB |
 
+*(Kecepatan inferensi di tabel ini diukur dengan model berjalan di CPU. Kecepatan di perangkat atau mode lain akan berbeda.)*
+
 *(Catatan: `campur_bahasa_%` hanya mengecek daftar kata tertentu di `05_nilai_evaluasi.py`, sehingga campur kata di luar daftar tersebut dinilai lewat aspek manual `konsistensi_bahasa`.)*
 
 ![Perbandingan otomatis](results/eval/perbandingan_otomatis.png)
@@ -334,6 +336,20 @@ Tampilan chat dengan mode perbandingan sebelum/sesudah berdampingan dan kecepata
 $env:OLLAMA_HOST="127.0.0.1:11435"; & "$HOME\llama-basa-models\ollama-0.12.11\ollama.exe" run llama-basa
 ```
 
+### Hasil demo
+
+Halaman awal:
+
+![Halaman awal demo](results/demo/demo-1-awal.png)
+
+Loma ke lemes (untuk dosen). Model dasar menjawab tidak bermakna, Llama Basa menjawab dalam bahasa lemes:
+
+![Perbandingan loma ke lemes](results/demo/demo-2-lemes.png)
+
+Lemes ke loma (untuk teman). Model dasar hanya mengulang kalimatnya, Llama Basa mengubahnya ke bahasa loma:
+
+![Perbandingan lemes ke loma](results/demo/demo-3-loma.png)
+
 ---
 
 ## Masalah yang ditemui dan solusinya
@@ -350,6 +366,7 @@ $env:OLLAMA_HOST="127.0.0.1:11435"; & "$HOME\llama-basa-models\ollama-0.12.11\ol
 | Training sangat lambat | laptop panas, GPU menurunkan kecepatan | beri pendingin, pakai mode daya High performance |
 | 528 baris dataset rusak | kolom tergeser dan kutip tidak berpasangan | parser perbaikan di `01_siapkan_dataset.py` |
 | Unduhan model sering putus | koneksi | lanjutkan per bagian, lalu cocokkan sha256 |
+| `PermissionError` saat memecah atau menggabungkan bobot | folder `.cache` dari unduhan Hugging Face ikut disalin sebagai file | `00_pecah_shard.py` dan `03_ekspor_ollama.py` hanya menyalin file |
 | `ollama pull` gagal (redirect IPv6) | jaringan sementara | ulangi beberapa saat kemudian |
 | `unsupported --quantize q4_K_M`, `MLX runtime is not available`, `LoRA adapters are no longer supported` | Ollama 0.40 mengubah cara impor model | pakai Ollama 0.12.11 portable |
 

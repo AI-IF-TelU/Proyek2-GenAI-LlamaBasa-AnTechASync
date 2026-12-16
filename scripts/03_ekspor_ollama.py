@@ -55,7 +55,7 @@ def merge():
 
     GABUNG.mkdir(parents=True, exist_ok=True)
     for f in DASAR.iterdir():
-        if f.suffix != ".safetensors":
+        if f.is_file() and f.suffix != ".safetensors":
             shutil.copy(f, GABUNG / f.name)
 
     dipakai = 0
