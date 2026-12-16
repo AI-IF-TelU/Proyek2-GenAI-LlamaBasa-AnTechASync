@@ -1,0 +1,202 @@
+{
+  "A01": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "A02": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A03": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A04": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A05": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "A06": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "A07": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "A08": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A09": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A10": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A11": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A12": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "A13": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A14": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "A15": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "B01": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "B02": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "B03": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "B04": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "B05": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "B06": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "B07": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "B08": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "B09": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "B10": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C01": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "C02": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "C03": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "C04": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C05": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C06": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C07": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C08": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C09": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C10": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "C11": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C12": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C13": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C14": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "C15": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "D01": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "D02": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "D03": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "D04": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "D05": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "D06": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "D07": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "D08": {
+    "A": "tuned",
+    "B": "baseline"
+  },
+  "D09": {
+    "A": "baseline",
+    "B": "tuned"
+  },
+  "D10": {
+    "A": "tuned",
+    "B": "baseline"
+  }
+}

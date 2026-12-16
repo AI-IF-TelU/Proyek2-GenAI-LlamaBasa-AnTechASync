@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "register_tepat_%": 12.5,
+    "register_lemes_tepat_%": 0.0,
+    "register_loma_tepat_%": 31.2,
+    "campur_bahasa_%": 4.31,
+    "chrF_rata2": 21.3,
+    "panjang_jawaban_rata2_token": 62.4,
+    "token_per_detik": 9.27,
+    "memori_model_gb": 2.09,
+    "manual_1sd5": {
+      "ikut_instruksi": 1.1,
+      "ketepatan_makna": 1.1,
+      "konsistensi_bahasa": 2.16,
+      "tata_bahasa": 1.5,
+      "kealamian": 1.12,
+      "kesesuaian_register": 1.18
+    },
+    "manual_rata2": 1.36
+  },
+  "tuned": {
+    "register_tepat_%": 85.0,
+    "register_lemes_tepat_%": 95.8,
+    "register_loma_tepat_%": 68.8,
+    "campur_bahasa_%": 0.0,
+    "chrF_rata2": 65.1,
+    "panjang_jawaban_rata2_token": 37.2,
+    "token_per_detik": 9.92,
+    "memori_model_gb": 2.09,
+    "manual_1sd5": {
+      "ikut_instruksi": 3.28,
+      "ketepatan_makna": 2.9,
+      "konsistensi_bahasa": 4.64,
+      "tata_bahasa": 3.88,
+      "kealamian": 3.54,
+      "kesesuaian_register": 3.8
+    },
+    "manual_rata2": 3.67
+  }
+}
