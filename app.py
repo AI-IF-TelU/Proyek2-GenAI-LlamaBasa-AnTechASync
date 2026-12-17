@@ -27,6 +27,9 @@ CONTOH = [
 ]
 
 
+LABEL = {DASAR: "Llama 3.2 asli", TUNED: "Llama Basa"}
+
+
 def jawab(model, pesan, tempat):
     data = {"model": model, "messages": pesan, "stream": True,
             "options": {"temperature": 0.3, "repeat_penalty": 1.1, "num_predict": 300}}
@@ -40,39 +43,69 @@ def jawab(model, pesan, tempat):
             tempat.markdown(teks + " ▌")
             akhir = d
     tempat.markdown(teks)
+    info = ""
     if akhir.get("eval_duration"):
-        st.caption(f"{akhir['eval_count']} token · {akhir['eval_count'] / akhir['eval_duration'] * 1e9:.1f} token/detik")
-    return teks
+        info = f"{akhir['eval_count'] / akhir['eval_duration'] * 1e9:.0f} token/detik"
+    return teks, info
 
 
-st.set_page_config(page_title="Llama Basa", page_icon="💬", layout="wide")
+def tampilkan_jawaban(model, teks, info):
+    st.markdown(f"**{LABEL[model]}**")
+    st.markdown(teks)
+    st.caption(info)
+
+
+def pilih_contoh():
+    st.session_state.antre = st.session_state.contoh
+    st.session_state.contoh = None  # supaya pilihan contoh tidak terkirim ulang tiap rerun
+
+
+st.set_page_config(page_title="Llama Basa", page_icon="💬", layout="centered")
+st.session_state.setdefault("riwayat", [])
+
+with st.sidebar:
+    st.header("Pengaturan")
+    banding = st.toggle("Bandingkan dengan Llama 3.2 asli", value=True,
+                        help="Menampilkan jawaban model sebelum fine-tuning di samping Llama Basa.")
+    if st.button("Hapus percakapan", width="stretch"):
+        st.session_state.riwayat = []
+    st.caption("Llama 3.2 3B, fine-tuning QLoRA untuk basa Sunda loma & lemes. "
+               "Berjalan lokal lewat Ollama · An Tech A Sync")
+
 st.title("Llama Basa")
-st.caption("Llama 3.2 3B yang di-fine-tune untuk basa Sunda loma & lemes · berjalan lokal lewat Ollama · An Tech A Sync")
+st.write("Tanya atau minta ubah kalimat ke basa Sunda **loma** (ke teman) atau **lemes** (sopan).")
 
-banding = st.toggle("Bandingkan dengan model sebelum fine-tuning", value=True)
-st.write("Contoh:")
-pilih = None
-for i, c in enumerate(CONTOH):
-    if st.button(c, key=f"c{i}"):
-        pilih = c
-ketik = st.chat_input("Tulis pertanyaan dalam basa Sunda...")
-prompt = ketik or pilih
+for giliran in st.session_state.riwayat:
+    with st.chat_message("user"):
+        st.markdown(giliran["prompt"])
+    with st.chat_message("assistant"):
+        kolom = st.columns(len(giliran["jawaban"]))
+        for k, (model, (teks, info)) in zip(kolom, giliran["jawaban"].items()):
+            with k:
+                tampilkan_jawaban(model, teks, info)
+
+if not st.session_state.riwayat:
+    st.pills("Coba contoh:", CONTOH, key="contoh", on_change=pilih_contoh)
+
+prompt = st.chat_input("Tulis dalam basa Sunda...") or st.session_state.pop("antre", None)
 
 if prompt:
     with st.chat_message("user"):
         st.markdown(prompt)
+    # Tiap pertanyaan dijawab terpisah, sama seperti saat training dan evaluasi.
     pesan = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}]
+    model_dipakai = [DASAR, TUNED] if banding else [TUNED]
+    jawaban = {}
     try:
-        if banding:
-            kiri, kanan = st.columns(2)
-            with kiri:
-                st.subheader("Sebelum fine-tuning")
-                jawab(DASAR, pesan, st.empty())
-            with kanan:
-                st.subheader("Llama Basa (sesudah)")
-                jawab(TUNED, pesan, st.empty())
-        else:
-            with st.chat_message("assistant"):
-                jawab(TUNED, pesan, st.empty())
+        with st.chat_message("assistant"):
+            kolom = st.columns(len(model_dipakai))
+            for k, model in zip(kolom, model_dipakai):
+                with k:
+                    st.markdown(f"**{LABEL[model]}**")
+                    teks, info = jawab(model, pesan, st.empty())
+                    st.caption(info)
+                    jawaban[model] = (teks, info)
+        st.session_state.riwayat.append({"prompt": prompt, "jawaban": jawaban})
+        st.rerun()
     except OSError as e:
-        st.error(f"Tidak bisa menghubungi Ollama di {OLLAMA}. Jalankan dulu scripts/mulai_ollama.ps1. ({e})")
+        st.error(f"Tidak bisa menghubungi Ollama di {OLLAMA}. Pastikan Ollama sudah berjalan. ({e})")
