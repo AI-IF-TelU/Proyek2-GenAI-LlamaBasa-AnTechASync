@@ -338,6 +338,8 @@ $env:OLLAMA_HOST="127.0.0.1:11435"; & "$HOME\llama-basa-models\ollama-0.12.11\ol
 
 ### Hasil demo
 
+*(Screenshot diambil dari versi awal tampilan. Tampilan terbaru di `app.py` sudah dirapikan: pengaturan di sidebar dan riwayat percakapan tetap tampil. Cara memanggil model dan jawabannya sama.)*
+
 Halaman awal:
 
 ![Halaman awal demo](results/demo/demo-1-awal.png)
