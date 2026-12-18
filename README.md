@@ -22,6 +22,8 @@ Kelompok **An Tech A Sync**
 | 3 | Zaidan Daffa Abdillah | Deployment & Integration |
 | 4 | Muhammad Mulnawarman | Technical Writer & QA |
 
+Laporan lengkap kelompok (PDF): [laporan/Laporan_AnTechASync.pdf](laporan/Laporan_AnTechASync.pdf)
+
 ---
 
 ## Gambaran Alur
@@ -57,6 +59,7 @@ llama-basa/
 │   ├── 04_jalankan_soal_uji.py    # Langkah 5: jalankan 50 soal uji
 │   ├── 05_nilai_evaluasi.py       # Langkah 5: skor otomatis dan lembar penilaian buta
 │   └── mulai_ollama.ps1           # menyalakan server Ollama untuk proyek ini
+├── laporan/                        # laporan lengkap (PDF)
 ├── app.py                          # Langkah 6: demo chat (Streamlit)
 ├── notebooks/Llama_Basa.ipynb      # semua langkah dalam satu notebook
 ├── deploy/                         # Modelfile Ollama
