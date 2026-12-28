@@ -24,6 +24,8 @@ Kelompok **An Tech A Sync**
 
 Laporan lengkap kelompok (PDF): [laporan/Laporan_AnTechASync.pdf](laporan/Laporan_AnTechASync.pdf)
 
+Demo publik (Google Colab): [deploy/Demo_Colab.ipynb](https://colab.research.google.com/github/AI-IF-TelU/Proyek2-GenAI-LlamaBasa-AnTechASync/blob/main/deploy/Demo_Colab.ipynb), cara pakai di [Deployment publik](#deployment-publik)
+
 ---
 
 ## Gambaran Alur
@@ -62,7 +64,7 @@ llama-basa/
 ├── laporan/                        # laporan lengkap (PDF)
 ├── app.py                          # Langkah 6: demo chat (Streamlit)
 ├── notebooks/Llama_Basa.ipynb      # semua langkah dalam satu notebook
-├── deploy/                         # Modelfile Ollama
+├── deploy/                         # Modelfile Ollama + notebook demo publik (Colab)
 ├── adapter/                        # adapter LoRA hasil training
 ├── TUGAS_LANJUTAN.md               # serah terima pekerjaan
 ├── data/
@@ -270,6 +272,18 @@ python scripts/03_ekspor_ollama.py
 Skrip ini:
 1. menggabungkan adapter ke bobot dasar (`W = W + alpha/rank · B·A`) satu tensor per waktu, sehingga muat di RAM 8 GB;
 2. membuat `llama-basa` (hasil training) dan `llama-basa-dasar` (tanpa training), keduanya GGUF **Q4_K_M** dengan template dan parameter yang sama.
+
+### Deployment publik
+
+Model utama berjalan lokal di Ollama. Supaya bisa dicoba siapa saja tanpa memasang apa pun, tersedia notebook Google Colab:
+
+[![Buka di Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AI-IF-TelU/Proyek2-GenAI-LlamaBasa-AnTechASync/blob/main/deploy/Demo_Colab.ipynb)
+
+1. Buka tautan di atas dan masuk dengan akun Google.
+2. Pilih **Runtime > Change runtime type > T4 GPU**, lalu **Runtime > Run all**.
+3. Buka tautan `https://....gradio.live` yang muncul di sel terakhir.
+
+Notebook mengunduh model dasar dan memasang `adapter/` dari repo ini, lalu menampilkan jawaban Llama 3.2 asli dan Llama Basa berdampingan. Tautan `gradio.live` hanya aktif selama notebook berjalan. Notebook memakai kuantisasi NF4 4-bit, bukan GGUF Q4_K_M, jadi jawabannya bisa sedikit berbeda dari versi Ollama yang dipakai di evaluasi.
 
 ---
 
