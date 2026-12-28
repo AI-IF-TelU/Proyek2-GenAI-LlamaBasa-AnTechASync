@@ -288,6 +288,12 @@ Model utama berjalan lokal di Ollama. Supaya bisa dicoba siapa saja tanpa memasa
 
 Notebook mengunduh model dasar dan memasang `adapter/` dari repo ini, lalu menampilkan jawaban Llama 3.2 asli dan Llama Basa berdampingan. Tautan `gradio.live` hanya aktif selama notebook berjalan. Notebook memakai kuantisasi NF4 4-bit, bukan GGUF Q4_K_M, jadi jawabannya bisa sedikit berbeda dari versi Ollama yang dipakai di evaluasi.
 
+Sudah diuji pada 28/12/2026 di Colab gratis (T4). Notebook siap dalam sekitar 6 menit setelah GPU tersambung, dan tautannya bisa dibuka dari browser tanpa login:
+
+![Demo publik di Colab](results/demo/demo-4-publik.png)
+
+Tautan `trycloudflare.com` di slide 9 hanya aktif saat presentasi. Untuk mencoba sekarang, pakai notebook di atas.
+
 ---
 
 ## Langkah 5: Evaluasi baseline vs tuned
@@ -346,7 +352,7 @@ Skor otomatis yang dihitung: ketepatan register, campur bahasa, chrF terhadap re
 
 ## Langkah 6: Demo
 
-> **Status:** sudah diuji secara lokal di Ollama 0.12.11.
+> **Status:** sudah diuji secara lokal di Ollama 0.12.11. Versi yang bisa diakses publik ada di [Deployment publik](#deployment-publik).
 
 ```powershell
 streamlit run app.py
