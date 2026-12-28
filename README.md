@@ -24,6 +24,8 @@ Kelompok **An Tech A Sync**
 
 Laporan lengkap kelompok (PDF): [laporan/Laporan_AnTechASync.pdf](laporan/Laporan_AnTechASync.pdf)
 
+Slide presentasi (PDF): [slides/Slide_AnTechASync.pdf](slides/Slide_AnTechASync.pdf)
+
 Demo publik (Google Colab): [deploy/Demo_Colab.ipynb](https://colab.research.google.com/github/AI-IF-TelU/Proyek2-GenAI-LlamaBasa-AnTechASync/blob/main/deploy/Demo_Colab.ipynb), cara pakai di [Deployment publik](#deployment-publik)
 
 ---
@@ -62,6 +64,7 @@ llama-basa/
 │   ├── 05_nilai_evaluasi.py       # Langkah 5: skor otomatis dan lembar penilaian buta
 │   └── mulai_ollama.ps1           # menyalakan server Ollama untuk proyek ini
 ├── laporan/                        # laporan lengkap (PDF)
+├── slides/                         # slide presentasi (PDF)
 ├── app.py                          # Langkah 6: demo chat (Streamlit)
 ├── notebooks/Llama_Basa.ipynb      # semua langkah dalam satu notebook
 ├── deploy/                         # Modelfile Ollama + notebook demo publik (Colab)
